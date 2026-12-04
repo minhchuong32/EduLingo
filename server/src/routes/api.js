@@ -1,7 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const multer = require("multer");
-const upload = multer({ dest: "uploads/" });
+const uploadMemory = require("../config/multerMemory.config");
 const { verifyToken, parseTokenOptional, authorizeRole } = require("../middleware/authMiddleware");
 const {
   validateProfileUpdate,
@@ -44,9 +43,6 @@ const couponController = require("../controllers/couponController");
 const initAPI = (app) => {
   router.get("/", (req, res) => {
     return res.send("Homepage");
-  });
-  router.get("/test-study", (req, res) => {
-    return res.render("test-study.ejs");
   });
   router.get(
     "/user/profile",
@@ -259,7 +255,7 @@ const initAPI = (app) => {
   //Delete FlashCardSet
   router.delete("/flashcard-sets/:id", verifyToken, flashcardSetController.deleteFlashCardSet);
   // Import CSV
-  router.post("/flashcard-sets/:id/import", verifyToken, upload.single("file"), flashcardSetController.importCards);
+  router.post("/flashcard-sets/:id/import", verifyToken, uploadMemory.single("file"), flashcardSetController.importCards);
   // Export CSV
   router.get("/flashcard-sets/:id/export", verifyToken, flashcardSetController.exportCards);
   // End Api FlashCardSet

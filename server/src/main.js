@@ -5,7 +5,6 @@ import cors from "cors";
 import dotenv from "dotenv";
 dotenv.config();
 
-import viewEngine from "./config/viewEngine";
 import connectDB from "./config/configdb";
 import authRoutes from "./routes/authRoutes";
 import initAPI from "./routes/api";
@@ -36,7 +35,6 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-viewEngine(app);
 
 authRoutes(app);
 initAPI(app);

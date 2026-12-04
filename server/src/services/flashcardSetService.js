@@ -175,7 +175,8 @@ const deleteFlashcardSet = async (setId, userId, userRole) => {
 /**
  * Import từ vựng từ CSV
  */
-const importFlashcards = async (setId, filePath, userId, userRole) => {
+const importFlashcards = async (setId, fileBuffer, userId, userRole) => {
+  const { Readable } = require("stream");
   const set = await FlashcardSet.findById(setId);
   if (!set) {
     throw new Error("FLASHCARD_SET_NOT_FOUND");
@@ -189,7 +190,7 @@ const importFlashcards = async (setId, filePath, userId, userRole) => {
 
   const results = [];
   return new Promise((resolve, reject) => {
-    fs.createReadStream(filePath)
+    Readable.from(fileBuffer)
       .pipe(csv())
       .on("data", (data) => {
         // Tự động nhận diện các cột phổ biến

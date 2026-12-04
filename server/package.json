@@ -21,7 +21,6 @@
     "cors": "^2.8.6",
     "csv-parser": "^3.2.1",
     "dotenv": "^17.4.2",
-    "ejs": "^5.0.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.5.1",
     "firebase-admin": "^13.10.0",
@@ -44,7 +43,6 @@
     "@babel/core": "^7.29.0",
     "@babel/node": "^7.29.0",
     "@babel/preset-env": "^7.29.5",
-    "newman": "^6.2.2",
     "nodemon": "^3.1.14"
   }
 }
