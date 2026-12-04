@@ -122,18 +122,10 @@ const importCards = async (req, res) => {
             return res.status(httpStatus.BAD_REQUEST).json({ message: "Vui lòng chọn file CSV." });
         }
 
-        const result = await flashcardSetService.importFlashcards(id, req.file.path, user?.id, user?.role);
-        
-        // Xóa file tạm
-        const fs = require("fs");
-        fs.unlinkSync(req.file.path);
+        const result = await flashcardSetService.importFlashcards(id, req.file.buffer, user?.id, user?.role);
 
         return res.status(httpStatus.OK).json({ message: `Import thành công ${result.importedCount} từ vựng.` });
     } catch (error) {
-        if (req.file) {
-            const fs = require("fs");
-            if (fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path);
-        }
 
         if (error.message === "FLASHCARD_SET_NOT_FOUND") {
             return res.status(httpStatus.NOT_FOUND).json({ message: "Không tìm thấy bộ thẻ." });
