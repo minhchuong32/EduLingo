@@ -1,6 +1,14 @@
-# FlashLearn
+<p align="center">
+  <img src="docs/brand/logo.png" alt="EduLingo" width="280" />
+</p>
+
+# EduLingo
+
+> *Learn English, grow every day.*
 
 Nền tảng học tiếng Anh trực tuyến xây dựng theo kiến trúc **MERN Stack** (MongoDB, Express, React, Node.js), hỗ trợ học Flashcards (Spaced Repetition), Khóa học (Video/Quiz/Tự luận), Thanh toán VNPay, Cộng đồng, Bảng xếp hạng và Thông báo Realtime.
+
+> **Lưu ý về định danh kỹ thuật:** Các định danh hạ tầng/mã nguồn nội bộ như tên package (`flashlearn-fullstack`, `flashcard_app`), tên database mẫu (`flashlearn`), tên Render service (`flashlearn-api`), hoặc tên thư mục Cloudinary (`flashcard_app`) được giữ nguyên để tránh ảnh hưởng tới cấu hình triển khai hiện có.
 
 ---
 
@@ -108,19 +116,33 @@ Xem hướng dẫn từng bước tại [docs/deployment.md](docs/deployment.md)
 
 - **Health Check:** `GET /health`
 - **Auth (`/api/v1/auth`):**
-  - `POST /register` — Đăng ký (luôn gán role `user`, gửi OTP)
-  - `POST /login` — Đăng nhập (set `httpOnly` cookie `jwt` & `refreshToken`)
-  - `POST /google` — Đăng nhập Google OAuth
-  - `POST /refresh-token` — Cấp lại `accessToken` + xoay vòng `refreshToken`
-  - `POST /forgot-password` — Gửi OTP đặt lại mật khẩu
-  - `POST /verify-otp` — Xác thực OTP đăng ký / quên mật khẩu
-  - `POST /reset-password` — Đặt lại mật khẩu mới
-  - `POST /logout` — Xóa cookie & thu hồi `refreshToken`
+  - `POST /register`, `POST /login`, `POST /google`, `POST /refresh-token`, `POST /forgot-password`, `POST /verify-otp`, `POST /reset-password`, `POST /logout`
 - **User & Profile (`/api/v1/user`):** `GET /profile`, `PUT /profile`, `GET /analytics`, `POST /learning-action`
-- **Courses & Lessons (`/api/v1/courses`, `/api/v1/lessons`):** CRUD khóa học/bài học, đăng ký, quiz attempts, reviews
-- **Flashcards & Study (`/api/v1/flashcard-sets`, `/api/v1/cards`, `/api/v1/study-sessions`):** Quản lý bộ thẻ, import/export CSV, phiên học Spaced Repetition
-- **Orders & Coupons (`/api/v1/orders`, `/api/v1/coupons`):** Thanh toán VNPay, webhook/callback
+- **Courses & Lessons (`/api/v1/courses`, `/api/v1/lessons`)**
+- **Flashcards & Study (`/api/v1/flashcard-sets`, `/api/v1/cards`, `/api/v1/study-sessions`)**
+- **Orders & Coupons (`/api/v1/orders`, `/api/v1/coupons`)**
 - **Community & Leaderboard (`/api/v1/posts`, `/api/v1/events`, `/api/v1/leaderboard`)**
 - **Notifications (`/api/v1/notifications`, `/api/v1/fcm-token`)**
 - **Teacher (`/api/v1/teacher/*`) & Admin (`/api/v1/admin/*`)**
 - **Upload (`/api/v1/upload`, `/api/v1/upload-document`)**
+
+---
+
+## 7. Nhận diện thương hiệu
+
+- **Cấu hình trung tâm:** [client/src/config/brand.js](client/src/config/brand.js) (`BRAND.name`, `BRAND.tagline`, `BRAND.primaryColor`, `ICON_NAMES`).
+- **Bảng màu Tailwind v4 (`@theme` trong [client/src/styles/global.css](client/src/styles/global.css)):**
+  - `brand-50`: `#F0FDF4` (nền nhạt)
+  - `brand-500`: `#22C55E` (xanh chính)
+  - `brand-600`: `#16A34A` (xanh nút chính — đạt WCAG AA với chữ trắng)
+  - `brand-700`: `#15803D` (gradient / hover)
+  - `brand-900`: `#14532D` (xanh đậm chữ/tiêu đề)
+  - Lá điểm nhấn (trong SVG logo): `#BEF264`
+- **Component `<Logo />` ([client/src/components/brand/Logo.jsx](client/src/components/brand/Logo.jsx)):**
+  - Props: `variant` (`"full"` | `"icon"`), `size` (`"sm"` | `"md"` | `"lg"`), `tone` (`"default"` | `"light"`), `className`.
+- **Component `<Icon />` ([client/src/components/brand/Icon.jsx](client/src/components/brand/Icon.jsx)):**
+  - Dùng SVG sprite tại `/icons/sprite.svg#icon-{name}` (`24x24`, nét `2px`, `currentColor`).
+  - Xem trước toàn bộ 15 icon tại `/dev/icons` (chỉ hoạt động ở môi trường dev).
+  - **Cách thêm icon mới:**
+    1. Thêm `<symbol id="icon-<ten>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` vào [client/public/icons/sprite.svg](client/public/icons/sprite.svg) và lưu file SVG lẻ vào `client/src/assets/icons/`.
+    2. Thêm tên icon vào `ICON_NAMES` trong [client/src/config/brand.js](client/src/config/brand.js) và union `@typedef IconName` trong [client/src/components/brand/Icon.jsx](client/src/components/brand/Icon.jsx).

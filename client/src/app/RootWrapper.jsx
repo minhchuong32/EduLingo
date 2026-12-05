@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { BRAND } from "../config/brand";
 
 const routeTitles = {
   "/": "Trang chủ",
@@ -27,20 +28,20 @@ const routeTitles = {
 };
 
 const getTitleFromPath = (pathname) => {
-  if (routeTitles[pathname]) return `${routeTitles[pathname]} | FlashLearn`;
-  if (pathname.startsWith("/courses/")) return "Chi tiết khóa học | FlashLearn";
+  if (routeTitles[pathname]) return `${routeTitles[pathname]} | ${BRAND.name}`;
+  if (pathname.startsWith("/courses/")) return `Chi tiết khóa học | ${BRAND.name}`;
   if (pathname.startsWith("/flashcards/")) {
     return pathname.endsWith("/study")
-      ? "Học Flashcard | FlashLearn"
-      : "Chi tiết Flashcard | FlashLearn";
+      ? `Học Flashcard | ${BRAND.name}`
+      : `Chi tiết Flashcard | ${BRAND.name}`;
   }
-  if (pathname.startsWith("/checkout/")) return "Thanh toán | FlashLearn";
+  if (pathname.startsWith("/checkout/")) return `Thanh toán | ${BRAND.name}`;
   if (pathname.startsWith("/teacher/courses/")) {
     return pathname.endsWith("/content")
-      ? "Nội dung khóa học | FlashLearn"
-      : "Chi tiết khóa học | FlashLearn";
+      ? `Nội dung khóa học | ${BRAND.name}`
+      : `Chi tiết khóa học | ${BRAND.name}`;
   }
-  return "FlashLearn";
+  return `${BRAND.name} - ${BRAND.taglineVi}`;
 };
 
 export default function RootWrapper() {
@@ -52,4 +53,3 @@ export default function RootWrapper() {
 
   return <Outlet />;
 }
-

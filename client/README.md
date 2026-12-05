@@ -1,6 +1,6 @@
-# FlashLearn Client (React + Vite)
+# EduLingo Client (React + Vite)
 
-Frontend cho ứng dụng **FlashLearn**. Xem tài liệu tổng quan, hướng dẫn cài đặt và chạy dự án tại [README.md](../README.md) ở thư mục gốc.
+Frontend cho ứng dụng **EduLingo** (*Learn English, grow every day*). Xem tài liệu tổng quan, hướng dẫn cài đặt và chạy dự án tại [README.md](../README.md) ở thư mục gốc.
 
 ## Lệnh nhanh
 ```bash
