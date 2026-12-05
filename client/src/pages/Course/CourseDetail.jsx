@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getCourseById, getCourses, createOrder, getLessonsByCourse, completeLesson } from '../../services/api';
 import CourseCard from '../../components/common/CourseCard';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 import CourseReviews from './components/CourseReviews';
 import {
   ChevronDown,
@@ -12,7 +12,6 @@ import {
   Lock,
   Star,
   Users,
-  Clock,
   FileText,
   Award,
   Smartphone,
@@ -33,7 +32,7 @@ const CourseDetail = () => {
   const [quantity, setQuantity] = useState(1);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeTabMarket, setActiveTabMarket] = useState('description');
-  const [seatsLeft, setSeatsLeft] = useState(12);
+  const [seatsLeft] = useState(() => Math.floor(Math.random() * 15) + 3);
   const [images, setImages] = useState([]);
 
   // Student Specific States
@@ -85,7 +84,6 @@ const CourseDetail = () => {
     };
 
     fetchDetail();
-    setSeatsLeft(Math.floor(Math.random() * 15) + 3);
   }, [id]);
 
   const handleNextImage = () => {
@@ -150,7 +148,7 @@ const CourseDetail = () => {
         }
         
         let desc = {};
-        try { desc = JSON.parse(lesson.description || '{}'); } catch(e) {}
+        try { desc = JSON.parse(lesson.description || '{}'); } catch { /* ignore parse error */ }
         
         let status = 'locked';
         
@@ -492,7 +490,7 @@ const CourseDetail = () => {
                         <div className="divide-y divide-gray-50 bg-white">
                           {section.exercises.map(item => {
                             let desc = {};
-                            try { desc = JSON.parse(item.description || '{}'); } catch(e) {}
+                            try { desc = JSON.parse(item.description || '{}'); } catch { /* ignore parse error */ }
                             const typeLabel = desc.subType === 'quiz' ? 'Trắc nghiệm' : 'Tự luận';
                             return (
                               <div

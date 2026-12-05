@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bell, BookOpen, BarChart2, User } from 'lucide-react';
+import { User } from 'lucide-react';
 import { useNotifications } from '../../../hooks/useNotifications';
 import NotificationDropdown from '../User/components/NotificationDropdown';
 

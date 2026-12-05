@@ -2,16 +2,21 @@ const httpStatus = require("http-status").status || require("http-status");
 const Joi = require("joi");
 
 const validate = (schema) => (req, res, next) => {
-  const { error } = schema.validate(req.body, {
+  const { error, value } = schema.validate(req.body, {
     abortEarly: false,
-    allowUnknown: true,
+    stripUnknown: true,
   });
   if (error) {
     const errorMessage = error.details
       .map((detail) => detail.message)
       .join(", ");
-    return res.status(httpStatus.BAD_REQUEST).json({ message: errorMessage });
+    return res.status(httpStatus.BAD_REQUEST).json({
+      success: false,
+      message: errorMessage,
+      data: null,
+    });
   }
+  req.body = value;
   next();
 };
 

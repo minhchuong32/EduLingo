@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { flashcardSetService } from '../../services/flashcardSet.service';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 const FlashcardList = () => {
   const [activeTab, setActiveTab] = useState('public');
@@ -18,11 +18,6 @@ const FlashcardList = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [editingSetData, setEditingSetData] = useState(null);
 
-  useEffect(() => {
-    fetchSets();
-    setActiveDropdown(null);
-  }, [activeTab]);
-
   const fetchSets = async () => {
     setLoading(true);
     try {
@@ -36,6 +31,14 @@ const FlashcardList = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchSets();
+      setActiveDropdown(null);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
 
   const handleCreateSet = async (e) => {
     e.preventDefault();

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Flame,
@@ -9,12 +9,8 @@ import {
   Award,
   Download,
   Flag,
-  ArrowRight,
-  BookOpen,
   Lock,
-  CheckCircle,
-  Users
-} from 'lucide-react';
+  } from 'lucide-react';
 import { authService } from '../../services/auth.service';
 import { getLeaderboard } from '../../services/api';
 import { jsPDF } from 'jspdf';
@@ -30,8 +26,8 @@ const removeAccents = (str) => {
 
 const Achievements = () => {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [leaderboardType, setLeaderboardType] = useState('global');
+  const [, setLoading] = useState(true);
+  const [leaderboardType] = useState('global');
   const [leaderboard, setLeaderboard] = useState([]);
   const [userRank, setUserRank] = useState(null);
   const [userXp, setUserXp] = useState(0);
@@ -76,11 +72,11 @@ const Achievements = () => {
       setLoading(false);
     };
     initData();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate]);
 
   useEffect(() => {
-    // Initial fetch for leaderboard when leaderboardType changes
-    fetchLeaderboard();
+    Promise.resolve().then(() => fetchLeaderboard());
 
     // Poll data every 5 seconds to keep XP/streak updated continuously
     const interval = setInterval(() => {
@@ -102,6 +98,7 @@ const Achievements = () => {
       window.removeEventListener('focus', handleUpdate);
       document.removeEventListener('visibilitychange', handleUpdate);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leaderboardType]);
 
   const handleDownloadCertificate = (courseTitle, completionDate, score) => {

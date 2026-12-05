@@ -51,11 +51,15 @@ const startReminderJob = () => {
             body: "Đến giờ ôn bài rồi! Bạn có một số từ vựng cần ôn tập hôm nay.",
           },
         };
-        try {
-          const response = await admin.messaging().sendEachForMulticast(message);
-          console.log(`FCM reminder sent to ALL. Success: ${response.successCount}, Failure: ${response.failureCount}`);
-        } catch (fcmError) {
-          console.error("FCM Send Error:", fcmError);
+        if (!admin.isFirebaseEnabled || !admin.isFirebaseEnabled()) {
+          console.warn("FCM disabled: skipping reminder push notifications.");
+        } else {
+          try {
+            const response = await admin.messaging().sendEachForMulticast(message);
+            console.log(`FCM reminder sent to ALL. Success: ${response.successCount}, Failure: ${response.failureCount}`);
+          } catch (fcmError) {
+            console.error("FCM Send Error:", fcmError);
+          }
         }
       }
       

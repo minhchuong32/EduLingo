@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
-import authReducer from "./authSlice";
-import adminDashboardReducer from "./adminDashboardSlice";
+import authReducer from "../store/authSlice";
+import adminDashboardReducer from "../store/adminDashboardSlice";
 
 export const store = configureStore({
   reducer: {
@@ -8,3 +8,4 @@ export const store = configureStore({
     adminDashboard: adminDashboardReducer,
   },
 });
+

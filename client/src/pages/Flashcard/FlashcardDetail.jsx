@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { flashcardSetService } from '../../services/flashcardSet.service';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 const FlashcardDetail = () => {
   const { id } = useParams();
@@ -32,10 +32,6 @@ const FlashcardDetail = () => {
   const [formExampleVi, setFormExampleVi] = useState('');
 
   const [isFetchingDict, setIsFetchingDict] = useState(false);
-
-  useEffect(() => {
-    fetchData();
-  }, [id]);
 
   const fetchData = async () => {
     setLoading(true);
@@ -99,12 +95,17 @@ const FlashcardDetail = () => {
       } else {
         toast.warning("Không tìm thấy phát âm cho từ này");
       }
-    } catch (err) {
+    } catch {
       toast.error("Không tìm thấy thông tin từ vựng trên từ điển");
     } finally {
       setIsFetchingDict(false);
     }
   };
+
+  useEffect(() => {
+    Promise.resolve().then(() => fetchData());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   const handleAddCardSubmit = async (e) => {
     e.preventDefault();
@@ -265,7 +266,7 @@ const FlashcardDetail = () => {
           
           <div className="space-y-4">
             {currentCards.length > 0 ? (
-              currentCards.map((card, index) => (
+              currentCards.map((card) => (
                 <div key={card._id} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex flex-col md:flex-row gap-6 items-center">
                   <div className="w-full md:w-1/3 border-b md:border-b-0 md:border-r border-gray-100 pb-4 md:pb-0 md:pr-6">
                     <h3 className="text-xl font-bold text-[#1f3f2d]">{card.term}</h3>

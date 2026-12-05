@@ -1,83 +1,82 @@
 import { apiCall } from "./api";
+import { setAccessToken } from "./axiosInstance";
 
 export const authService = {
   login: async (identifier, password) => {
-    return await apiCall("/v1/auth/login", {
+    const res = await apiCall("/auth/login", {
       method: "POST",
       body: JSON.stringify({ identifier, password }),
     });
+    setAccessToken(res.data?.accessToken || null);
+    return res;
   },
 
   googleLogin: async (idToken) => {
-    return await apiCall("/v1/auth/google", {
+    const res = await apiCall("/auth/google", {
       method: "POST",
       body: JSON.stringify({ idToken }),
     });
+    setAccessToken(res.data?.accessToken || null);
+    return res;
   },
 
   register: async (userData) => {
-    return await apiCall("/v1/auth/register", {
+    return await apiCall("/auth/register", {
       method: "POST",
       body: JSON.stringify(userData),
     });
   },
 
   verifyOtp: async (email, otpCode) => {
-    return await apiCall("/v1/auth/verify-otp", {
+    return await apiCall("/auth/verify-otp", {
       method: "POST",
       body: JSON.stringify({ email, otp: otpCode }),
     });
   },
 
   forgotPassword: async (email) => {
-    return await apiCall("/v1/auth/forgot-password", {
+    return await apiCall("/auth/forgot-password", {
       method: "POST",
       body: JSON.stringify({ email }),
     });
   },
 
   resetPassword: async (resetToken, newPassword) => {
-    return await apiCall("/v1/auth/reset-password", {
+    return await apiCall("/auth/reset-password", {
       method: "POST",
       body: JSON.stringify({ resetToken, newPassword }),
     });
   },
 
   logout: async () => {
-    return await apiCall("/v1/auth/logout", {
-      method: "POST",
-    });
+    try {
+      return await apiCall("/auth/logout", {
+        method: "POST",
+      });
+    } finally {
+      setAccessToken(null);
+    }
   },
 
   getProfile: async (role) => {
-    // role is either 'user' or 'admin'
-    return await apiCall(`/v1/${role}/profile`, {
+    return await apiCall(`/${role}/profile`, {
       method: "GET",
     });
   },
 
   updateProfile: async (role, profileData) => {
-    return await apiCall(`/v1/${role}/profile`, {
+    return await apiCall(`/${role}/profile`, {
       method: "PUT",
       body: JSON.stringify(profileData),
     });
   },
 
   uploadAvatar: async (file) => {
-    const BASE_URL =
-      import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
     const formData = new FormData();
     formData.append("image", file);
-
-    const response = await fetch(`${BASE_URL}/v1/upload`, {
+    return await apiCall("/upload", {
       method: "POST",
-      credentials: "include",
       body: formData,
     });
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.message || "Có lỗi xảy ra khi tải ảnh lên");
-    }
-    return data;
   },
 };

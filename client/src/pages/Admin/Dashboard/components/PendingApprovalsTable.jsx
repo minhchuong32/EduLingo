@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { approveInstructor, rejectInstructor } from '../../../../store/adminDashboardSlice';
 import { CheckCircle, XCircle, Clock, User } from 'lucide-react';

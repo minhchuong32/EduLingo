@@ -1,4 +1,3 @@
-import React from 'react';
 
 const InputField = ({ label, labelRight, id, type = 'text', placeholder, value, onChange, error, icon, ...props }) => {
   return (

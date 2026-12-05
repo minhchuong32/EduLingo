@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ChevronLeft, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 import { getLessonById, submitQuizAttempt, getQuizAttempts } from '../../services/api';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 const TakeQuiz = () => {
   const { courseId, lessonId } = useParams();
@@ -17,9 +17,10 @@ const TakeQuiz = () => {
   
   const [timeLeft, setTimeLeft] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const handleSubmitRef = useRef(null);
   const [result, setResult] = useState(null);
   const [viewingPastAttempt, setViewingPastAttempt] = useState(false);
-  const [pastAttemptsCount, setPastAttemptsCount] = useState(0);
+  const [, setPastAttemptsCount] = useState(0);
 
   useEffect(() => {
     const fetchLessonAndAttempts = async () => {
@@ -36,7 +37,7 @@ const TakeQuiz = () => {
         }
         
         let parsedDesc = {};
-        try { parsedDesc = JSON.parse(data.description || '{}'); } catch(e) {}
+        try { parsedDesc = JSON.parse(data.description || '{}'); } catch { /* ignore parse error */ }
         
         setLesson(data);
         setDesc(parsedDesc);
@@ -78,7 +79,7 @@ const TakeQuiz = () => {
           }
         }
 
-      } catch (error) {
+      } catch {
         toast.error("Không thể tải bài tập");
         navigate(`/courses/${courseId}`);
       } finally {
@@ -95,7 +96,7 @@ const TakeQuiz = () => {
       setTimeLeft(prev => {
         if (prev <= 1) {
           clearInterval(timer);
-          handleSubmit(); // Auto submit
+          handleSubmitRef.current?.(); // Auto submit
           return 0;
         }
         return prev - 1;
@@ -105,6 +106,8 @@ const TakeQuiz = () => {
     return () => clearInterval(timer);
   }, [timeLeft, result, submitting]);
 
+  // eslint-disable-next-line react-hooks/refs
+  handleSubmitRef.current = async () => handleSubmit();
   const handleOptionSelect = (qIndex, oIndex) => {
     if (result) return;
     setAnswers(prev => ({ ...prev, [qIndex]: oIndex }));
@@ -151,7 +154,7 @@ const TakeQuiz = () => {
 
       const isGraded = desc.subType !== 'essay';
 
-      const res = await submitQuizAttempt(courseId, lessonId, {
+      await submitQuizAttempt(courseId, lessonId, {
         answers: formattedAnswers,
         score,
         passed,
@@ -288,7 +291,6 @@ const TakeQuiz = () => {
           ) : (
             <div className="space-y-10">
               {desc?.questions?.map((q, idx) => {
-                const isSelected = answers[idx] !== undefined;
                 return (
                   <div key={idx} className="space-y-4">
                     <h3 className="text-lg font-bold text-gray-800">

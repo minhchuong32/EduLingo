@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Search, ArrowLeft, Filter, MessageSquare, Star } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Search, ArrowLeft, Filter, MessageSquare } from 'lucide-react';
 import { getTeacherReviewsList } from '../../services/api';
 import ReplyReviewModal from './components/ReplyReviewModal';
 

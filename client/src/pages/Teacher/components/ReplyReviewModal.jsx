@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, MessageSquare, Send } from 'lucide-react';
 import { replyToReview } from '../../../services/api';
-import { toast } from '../../../components/common/Toast';
+import { toast } from '../../../utils/toast';
 
 const ReplyReviewModal = ({ review, onClose, onSuccess }) => {
   const [replyText, setReplyText] = useState(review?.teacherReply || '');

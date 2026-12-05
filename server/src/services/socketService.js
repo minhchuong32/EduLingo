@@ -1,5 +1,7 @@
 const { Server } = require("socket.io");
 const jwt = require("jsonwebtoken");
+const env = require("../config/env");
+const logger = require("../utils/logger");
 
 let io = null;
 
@@ -16,29 +18,24 @@ const parseCookies = (cookieHeader) => {
 const initSocket = (server) => {
   io = new Server(server, {
     cors: {
-      origin: process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : "*",
+      origin: env.allowedOrigins,
       credentials: true,
     },
   });
 
-  // Socket authentication middleware
+  // Socket authentication middleware (token trong handshake.auth, không phụ thuộc cookie)
   io.use((socket, next) => {
     try {
-      let token = socket.handshake.auth?.token;
-
-      if (!token) {
-        const cookies = parseCookies(socket.handshake.headers.cookie);
-        token = cookies.jwt;
-      }
+      const token = socket.handshake.auth?.token;
 
       if (!token) {
         return next(new Error("Authentication error: No token provided."));
       }
 
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, env.jwtSecret);
       socket.user = decoded;
       next();
-    } catch (err) {
+    } catch {
       return next(new Error("Authentication error: Invalid token."));
     }
   });

@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Bold, Italic, List, Link as LinkIcon, UploadCloud, Plus, Trash2, Copy, Calendar, Clock, RotateCcw } from 'lucide-react';
+import { Bold, Italic, List, Link as LinkIcon, UploadCloud, Plus, Trash2, Calendar } from 'lucide-react';
 
 import { createLesson, updateLesson, uploadDocumentAPI } from '../../../services/api';
-import { toast } from '../../../components/common/Toast';
+import { toast } from '../../../utils/toast';
 
 const AddAssignmentForm = ({ courseId, sections = [], initialData, onCancel, onSave }) => {
-  const initialDesc = initialData?.description ? (() => { try { return JSON.parse(initialData.description); } catch(e) { return {}; } })() : {};
+  const initialDesc = initialData?.description ? (() => { try { return JSON.parse(initialData.description); } catch { return {}; } })() : {};
   const [activeTab, setActiveTab] = useState(initialDesc.subType || 'essay'); // 'quiz' or 'essay'
   const [title, setTitle] = useState(initialData?.title || '');
   const [targetSectionId, setTargetSectionId] = useState('');
@@ -350,7 +350,7 @@ const AddAssignmentForm = ({ courseId, sections = [], initialData, onCancel, onS
                       <a href={attachmentUrl} target="_blank" rel="noreferrer" className="underline block mb-1">
                         {(() => {
                           const fName = attachmentUrl.split('/').pop();
-                          try { return decodeURIComponent(fName); } catch(e) { return fName || 'Tài liệu đã tải lên'; }
+                          try { return decodeURIComponent(fName); } catch { return fName || 'Tài liệu đã tải lên'; }
                         })()}
                       </a>
                     </div>

@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const uploadMemory = require("../config/multerMemory.config");
-const { verifyToken, parseTokenOptional, authorizeRole } = require("../middleware/authMiddleware");
+const { verifyToken, parseTokenOptional, authorizeRole } = require("../middlewares/authMiddleware");
 const {
   validateProfileUpdate,
   validateFlashcardSetCreate,
@@ -19,7 +19,7 @@ const {
   validatePostCreate,
   validateCommentCreate,
   validateLearningAction
-} = require("../validations/validator");
+} = require("../validators/validator");
 
 const profileController = require("../controllers/profileController");
 const homeController = require("../controllers/homeController");
@@ -40,9 +40,8 @@ const adminUserController = require("../controllers/adminUserController");
 const adminDashboardController = require("../controllers/adminDashboardController");
 const couponController = require("../controllers/couponController");
 
-const initAPI = (app) => {
   router.get("/", (req, res) => {
-    return res.send("Homepage");
+    return res.json({ success: true, message: "FlashLearn API v1", data: null });
   });
   router.get(
     "/user/profile",
@@ -172,12 +171,6 @@ const initAPI = (app) => {
     teacherController.replyToReview,
   );
   router.get(
-    "/teacher/analytics",
-    verifyToken,
-    authorizeRole("teacher"),
-    analyticsController.getTeacherAnalytics,
-  );
-  router.get(
     "/admin/profile",
     verifyToken,
     authorizeRole("admin"),
@@ -214,7 +207,6 @@ const initAPI = (app) => {
   router.put("/teacher/attempts/:attemptId/grade", verifyToken, authorizeRole("teacher"), courseController.gradeAttempt);
 
   // Admin Api for Courses
-  router.get("/admin/courses/pending", verifyToken, authorizeRole("admin"), courseController.getPendingCourses);
   router.put("/admin/courses/:id/moderate", verifyToken, authorizeRole("admin"), courseController.moderateCourse);
   router.get("/admin/courses/stats", verifyToken, authorizeRole("admin"), courseController.getAdminCourseStats);
   router.get("/admin/courses/all", verifyToken, authorizeRole("admin"), courseController.getAdminAllCourses);
@@ -284,8 +276,7 @@ const initAPI = (app) => {
   // End Api StudySession
 
   // Api Notification
-  router.post("/fcm-token", notificationController.saveFcmToken);
-  router.get("/test-fcm", notificationController.sendTestNotification);
+  router.post("/fcm-token", verifyToken, validateFcmToken, notificationController.saveFcmToken);
   router.get("/notifications", verifyToken, notificationController.getNotifications);
   router.get("/notifications/unread-count", verifyToken, notificationController.getUnreadCount);
   router.patch("/notifications/read-all", verifyToken, notificationController.markAllRead);
@@ -317,8 +308,6 @@ const initAPI = (app) => {
   // Leaderboard API
   router.get("/leaderboard", verifyToken, leaderboardController.getLeaderboard);
 
-  return app.use("/v1", router);
-};
-module.exports = initAPI;
+module.exports = router;
 
 

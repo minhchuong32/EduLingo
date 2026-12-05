@@ -1,14 +1,9 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 
 const OtpInput = ({ length = 6, value, onChange, error }) => {
-  const [otp, setOtp] = useState(new Array(length).fill(''));
+  const [internalOtp, setInternalOtp] = useState(() => new Array(length).fill(''));
   const inputRefs = useRef([]);
-
-  useEffect(() => {
-    if (value === '') {
-      setOtp(new Array(length).fill(''));
-    }
-  }, [value, length]);
+  const otp = value === '' ? new Array(length).fill('') : internalOtp;
 
   const handleChange = (e, index) => {
     const text = e.target.value;
@@ -17,7 +12,7 @@ const OtpInput = ({ length = 6, value, onChange, error }) => {
     const newOtp = [...otp];
     newOtp[index] = text.substring(text.length - 1);
     
-    setOtp(newOtp);
+    setInternalOtp(newOtp);
     
     // Create a fake event object to maintain compatibility with onChange handlers
     const fakeEvent = {
@@ -42,7 +37,7 @@ const OtpInput = ({ length = 6, value, onChange, error }) => {
       } else {
         const newOtp = [...otp];
         newOtp[index] = '';
-        setOtp(newOtp);
+        setInternalOtp(newOtp);
         
         const fakeEvent = {
           target: { id: 'otpCode', value: newOtp.join('') }
@@ -64,7 +59,7 @@ const OtpInput = ({ length = 6, value, onChange, error }) => {
       for (let i = 0; i < pastedData.length; i++) {
         newOtp[i] = pastedData[i];
       }
-      setOtp(newOtp);
+      setInternalOtp(newOtp);
       
       const fakeEvent = {
         target: { id: 'otpCode', value: newOtp.join('') }

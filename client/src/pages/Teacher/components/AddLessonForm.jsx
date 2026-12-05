@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { UploadCloud, Trash2, Bold, Italic, Underline, List, Link as LinkIcon, Image as ImageIcon, Plus, FileText } from 'lucide-react';
 import { createLesson, updateLesson, uploadDocumentAPI } from '../../../services/api';
-import { toast } from '../../../components/common/Toast';
+import { toast } from '../../../utils/toast';
 
 const AddLessonForm = ({ courseId, initialData, onCancel, onSave }) => {
   const [title, setTitle] = useState(initialData?.title || '');
@@ -66,7 +66,7 @@ const AddLessonForm = ({ courseId, initialData, onCancel, onSave }) => {
           document.body.appendChild(playerDiv);
         }
 
-        const player = new YT.Player('hidden-yt-player', {
+        new YT.Player('hidden-yt-player', {
           height: '0',
           width: '0',
           videoId: videoId,
@@ -82,7 +82,7 @@ const AddLessonForm = ({ courseId, initialData, onCancel, onSave }) => {
               event.target.destroy();
               if (document.getElementById('hidden-yt-player')) document.getElementById('hidden-yt-player').remove();
             },
-            onError: (event) => {
+            onError: () => {
               if (document.getElementById('hidden-yt-player')) document.getElementById('hidden-yt-player').remove();
             }
           }
@@ -318,7 +318,7 @@ const AddLessonForm = ({ courseId, initialData, onCancel, onSave }) => {
                           <a href={fileUrl} target="_blank" rel="noreferrer" className="text-xs font-bold text-gray-900 leading-tight truncate hover:underline block">
                             {(() => {
                               try { return decodeURIComponent(fileName); } 
-                              catch(e) { return fileName; }
+                              catch { return fileName; }
                             })()}
                           </a>
                         </div>

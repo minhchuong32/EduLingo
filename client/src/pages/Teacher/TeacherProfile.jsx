@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authService } from '../../services/auth.service';
 
@@ -48,7 +48,8 @@ const TeacherProfile = () => {
   };
 
   useEffect(() => {
-    fetchProfile();
+    Promise.resolve().then(() => fetchProfile());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleChange = (e) => {

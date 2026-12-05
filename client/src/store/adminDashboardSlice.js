@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-
-const BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8081";
+import axiosInstance from "../services/axiosInstance";
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 const buildQuery = ({ startDate, endDate } = {}) => {
@@ -16,12 +15,7 @@ export const fetchDashboard = createAsyncThunk(
   async (dateRange = {}, { rejectWithValue }) => {
     try {
       const qs = buildQuery(dateRange);
-      const res = await fetch(`${BASE_URL}/v1/admin/dashboard?${qs}`, {
-        credentials: "include",
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.message || "Failed to fetch dashboard");
-      return json;
+      return await axiosInstance.get(`/admin/dashboard?${qs}`);
     } catch (err) {
       return rejectWithValue(err.message);
     }
@@ -33,15 +27,9 @@ export const exportDashboard = createAsyncThunk(
   async (dateRange = {}, { rejectWithValue }) => {
     try {
       const qs = buildQuery(dateRange);
-      const res = await fetch(
-        `${BASE_URL}/v1/admin/dashboard?${qs}&export=true`,
-        { credentials: "include" }
-      );
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}));
-        throw new Error(json.message || "Export failed");
-      }
-      const blob = await res.blob();
+      const blob = await axiosInstance.get(`/admin/dashboard?${qs}&export=true`, {
+        responseType: "blob",
+      });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -61,12 +49,7 @@ export const approveInstructor = createAsyncThunk(
   "adminDashboard/approveInstructor",
   async (userId, { rejectWithValue }) => {
     try {
-      const res = await fetch(
-        `${BASE_URL}/v1/admin/instructors/${userId}/approve`,
-        { method: "PATCH", credentials: "include" }
-      );
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.message || "Approval failed");
+      await axiosInstance.patch(`/admin/instructors/${userId}/approve`);
       return userId;
     } catch (err) {
       return rejectWithValue(err.message);
@@ -78,12 +61,7 @@ export const rejectInstructor = createAsyncThunk(
   "adminDashboard/rejectInstructor",
   async (userId, { rejectWithValue }) => {
     try {
-      const res = await fetch(
-        `${BASE_URL}/v1/admin/instructors/${userId}/reject`,
-        { method: "PATCH", credentials: "include" }
-      );
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.message || "Reject failed");
+      await axiosInstance.patch(`/admin/instructors/${userId}/reject`);
       return userId;
     } catch (err) {
       return rejectWithValue(err.message);

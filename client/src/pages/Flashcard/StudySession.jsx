@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { flashcardSetService } from '../../services/flashcardSet.service';
 import { studySessionService } from '../../services/studySession.service';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
+
+const getElapsedMs = (startMs) => (startMs ? Date.now() - startMs : 0);
 
 const StudySession = () => {
   const { id } = useParams();
@@ -26,13 +28,9 @@ const StudySession = () => {
   const cardStartTimeRef = useRef(null);
 
   // Stats kết quả phiên học
-  const [sessionStats, setSessionStats] = useState({ correct: 0, total: 0 });
+  const [, setSessionStats] = useState({ correct: 0, total: 0 });
   const [isFinished, setIsFinished] = useState(false);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
-
-  useEffect(() => {
-    initSession();
-  }, [id]);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -100,7 +98,7 @@ const StudySession = () => {
     }
   };
 
-  const prepareCurrentCard = (card, allCardsList = allCards) => {
+  const prepareCurrentCard = useCallback((card, allCardsList = allCards) => {
     // Ghi lại thời điểm thẻ được hiển thị
     cardStartTimeRef.current = Date.now();
     setIsFlipped(false);
@@ -120,15 +118,18 @@ const StudySession = () => {
       
       setQuizOptions(options.sort(() => Math.random() - 0.5));
     }
-  };
+  }, [allCards]);
+
+  useEffect(() => {
+    Promise.resolve().then(() => initSession());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   const handleFlashcardAnswer = async (difficulty) => {
     const card = queue[currentIndex];
     
     // Tính thời gian user đã dành cho thẻ này
-    const timeSpentMs = cardStartTimeRef.current
-      ? Date.now() - cardStartTimeRef.current
-      : 0;
+    const timeSpentMs = getElapsedMs(cardStartTimeRef.current);
 
     // Lưu kết quả
     try {
@@ -161,9 +162,7 @@ const StudySession = () => {
     const isCorrect = option.isCorrect;
 
     // Tính thời gian user đã dành cho thẻ này
-    const timeSpentMs = cardStartTimeRef.current
-      ? Date.now() - cardStartTimeRef.current
-      : 0;
+    const timeSpentMs = getElapsedMs(cardStartTimeRef.current);
 
     try {
       await studySessionService.saveAnswer(sessionInfo._id, {
@@ -252,7 +251,6 @@ const StudySession = () => {
   }
 
   const currentCard = queue[currentIndex];
-  const progressPercent = (currentIndex / queue.length) * 100;
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col pt-20">
@@ -350,7 +348,7 @@ const StudySession = () => {
             </div>
 
             <div className="grid grid-cols-1 gap-3">
-              {quizOptions.map((opt, i) => {
+              {quizOptions.map((opt) => {
                 let btnClass = "bg-white border-2 border-gray-100 text-gray-700 hover:border-[#1f3f2d] hover:bg-green-50";
                 let icon = null;
 

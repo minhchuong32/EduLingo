@@ -1,7 +1,5 @@
-import React from 'react';
 import { Medal } from 'lucide-react';
 
-const RANK_COLORS = ['#f59e0b', '#94a3b8', '#cd7f32', '#045e3f', '#045e3f'];
 const RANK_LABELS = ['🥇', '🥈', '🥉', '4', '5'];
 
 /**

@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { 
-  Download, Calendar, Filter, Eye, EyeOff, Flag, CheckCircle, AlertCircle, 
+  Eye, EyeOff, CheckCircle, AlertCircle, 
   X, Check, XCircle, ChevronDown, DollarSign, TrendingUp, BookOpen, 
   Search, Loader2, RefreshCw, AlertTriangle
 } from 'lucide-react';
 import { getAdminAllCourses, getAdminCourseStats, moderateCourse, toggleArchiveCourse } from '../../services/api';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 const CourseMonitor = () => {
   const [courses, setCourses] = useState([]);
@@ -51,8 +51,7 @@ const CourseMonitor = () => {
         page,
         limit,
         status: activeTab,
-        category: categoryFilter,
-      };
+        category: categoryFilter };
       if (search.trim()) {
         params.search = search;
       }
@@ -68,15 +67,11 @@ const CourseMonitor = () => {
   }, [page, activeTab, categoryFilter, search]);
 
   useEffect(() => {
-    fetchStats();
+    Promise.resolve().then(() => fetchStats());
   }, [fetchStats]);
 
   useEffect(() => {
-    setPage(1);
-  }, [activeTab, categoryFilter, search]);
-
-  useEffect(() => {
-    fetchCourses();
+    Promise.resolve().then(() => fetchCourses());
   }, [fetchCourses]);
 
   const handleApprove = async (id) => {

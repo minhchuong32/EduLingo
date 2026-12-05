@@ -69,16 +69,17 @@ const getProfile = async (req, res) => {
     const profileResponse = buildProfileResponse(user, streak, studyProgress);
 
     return res.status(httpStatus.OK).json({
+      success: true,
       message: "Lấy thông tin profile thành công",
       data: profileResponse,
     });
   } catch (error) {
     if (error.message === "USER_NOT_FOUND") {
-      return res.status(httpStatus.NOT_FOUND).json({ message: "Không tìm thấy người dùng." });
+      return res.status(httpStatus.NOT_FOUND).json({ success: false, message: "Không tìm thấy người dùng.", data: null });
     }
 
     console.error(error);
-    return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ message: "Lỗi server nội bộ." });
+    return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ success: false, message: "Lỗi server nội bộ.", data: null });
   }
 };
 
@@ -99,22 +100,25 @@ const updateProfile = async (req, res) => {
     const studyProgress = { totalLearned, totalMemorized };
 
     return res.status(httpStatus.OK).json({
+      success: true,
       message: "Cập nhật profile thành công",
       data: buildProfileResponse(user, streak, studyProgress),
     });
   } catch (error) {
     if (error.message === "USER_NOT_FOUND") {
-      return res.status(httpStatus.NOT_FOUND).json({ message: "Không tìm thấy người dùng." });
+      return res.status(httpStatus.NOT_FOUND).json({ success: false, message: "Không tìm thấy người dùng.", data: null });
     }
 
     if (error.message === "NO_PROFILE_DATA") {
       return res.status(httpStatus.BAD_REQUEST).json({
+        success: false,
         message: "Vui lòng cung cấp ít nhất một trường để cập nhật.",
+        data: null,
       });
     }
 
     console.error(error);
-    return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ message: "Lỗi server nội bộ." });
+    return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ success: false, message: "Lỗi server nội bộ.", data: null });
   }
 };
 

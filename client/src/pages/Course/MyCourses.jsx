@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getMyCourses, deleteOrder } from '../../services/api';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 const MyCourses = () => {
   const [courses, setCourses] = useState({ paid: [], pending: [] });
@@ -59,7 +59,7 @@ const MyCourses = () => {
   };
 
   useEffect(() => {
-    fetchMyCourses();
+    Promise.resolve().then(() => fetchMyCourses());
   }, []);
 
   // Debounce search input
@@ -71,10 +71,7 @@ const MyCourses = () => {
     return () => clearTimeout(handler);
   }, [searchInput]);
 
-  // Reset page when activeTab changes
-  useEffect(() => {
-    setPage(1);
-  }, [activeTab]);
+  
 
   const handleDeleteOrder = async (orderId) => {
     if (!window.confirm("Bạn có chắc chắn muốn hủy đăng ký khóa học này không?")) return;
@@ -257,7 +254,7 @@ const MyCourses = () => {
         {/* Tab Selection Controls */}
         <div className="border-b border-gray-200 flex space-x-8 mb-10 overflow-x-auto pb-1">
           <button 
-            onClick={() => setActiveTab('paid')}
+            onClick={() => { setActiveTab('paid'); setPage(1); }}
             className={`pb-4 text-base font-bold transition-all relative whitespace-nowrap flex items-center gap-2.5 ${
               activeTab === 'paid' ? 'text-[#1f3f2d]' : 'text-gray-400 hover:text-gray-600'
             }`}
@@ -271,7 +268,7 @@ const MyCourses = () => {
             )}
           </button>
           <button 
-            onClick={() => setActiveTab('pending')}
+            onClick={() => { setActiveTab('pending'); setPage(1); }}
             className={`pb-4 text-base font-bold transition-all relative whitespace-nowrap flex items-center gap-2.5 ${
               activeTab === 'pending' ? 'text-[#1f3f2d]' : 'text-gray-400 hover:text-gray-600'
             }`}
