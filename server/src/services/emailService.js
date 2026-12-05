@@ -25,7 +25,7 @@ const sendOtpEmail = async (to, otp, type = "reset") => {
     : "Bạn đã yêu cầu đặt lại mật khẩu. Sử dụng mã OTP bên dưới:";
 
   const mailOptions = {
-    from: `"Flashcard App" <${process.env.EMAIL_USER}>`,
+    from: `"EduLingo" <${process.env.EMAIL_USER}>`,
     to,
     subject: subject,
     html: `
@@ -53,7 +53,7 @@ const sendOtpEmail = async (to, otp, type = "reset") => {
 
 const sendReminderEmail = async (to, username, cardsToReviewCount) => {
   const mailOptions = {
-    from: `"Flashcard App" <${process.env.EMAIL_USER}>`,
+    from: `"EduLingo" <${process.env.EMAIL_USER}>`,
     to,
     subject: "📚 Nhắc nhở ôn tập từ vựng",
     html: `

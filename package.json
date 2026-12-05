@@ -2,7 +2,7 @@
   "name": "flashlearn-fullstack",
   "version": "1.0.0",
   "private": true,
-  "description": "FlashLearn — Nền tảng học tiếng Anh MERN Stack (Courses, Flashcards, Community, Admin/Teacher Portal)",
+  "description": "EduLingo — Nền tảng học tiếng Anh MERN Stack (Courses, Flashcards, Community, Admin/Teacher Portal)",
   "engines": {
     "node": ">=20.0.0"
   },

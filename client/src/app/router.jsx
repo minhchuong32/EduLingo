@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import RootWrapper from "./RootWrapper";
 import PageLoader from "../components/common/PageLoader";
@@ -6,6 +6,10 @@ import MainLayout from "../components/layout/User/MainLayout";
 import TeacherLayout from "../components/layout/Teacher/TeacherLayout";
 import AdminLayout from "../components/layout/Admin/AdminLayout";
 import * as Pages from "./lazyPages";
+
+const DevIconsShowcase = import.meta.env.DEV
+  ? lazy(() => import("../pages/Dev/IconsShowcase"))
+  : null;
 
 const withSuspense = (Component) => (
   <Suspense fallback={<PageLoader />}>
@@ -67,6 +71,9 @@ export const router = createBrowserRouter([
       { path: "/login", element: withSuspense(Pages.Login) },
       { path: "/register", element: withSuspense(Pages.Register) },
       { path: "/forgot-password", element: withSuspense(Pages.ForgotPassword) },
+      ...(DevIconsShowcase
+        ? [{ path: "/dev/icons", element: withSuspense(DevIconsShowcase) }]
+        : []),
     ],
   },
 ]);

@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, BookOpen, Settings, Bell, HelpCircle, Search, Plus } from 'lucide-react';
+import { LayoutDashboard, Settings, Bell, HelpCircle, Search, Plus } from 'lucide-react';
+import Logo from '../../brand/Logo';
+import Icon from '../../brand/Icon';
+import { BRAND } from '../../../config/brand';
 import { authService } from '../../../services/auth.service';
 
 const AdminLayout = () => {
@@ -8,8 +11,8 @@ const AdminLayout = () => {
 
   const navigation = [
     { name: 'Tổng quan hệ thống', href: '/admin/dashboard', icon: LayoutDashboard },
-    { name: 'Quản lý người dùng', href: '/admin/users', icon: Users },
-    { name: 'Giám sát khóa học', href: '/admin/courses', icon: BookOpen },
+    { name: 'Quản lý người dùng', href: '/admin/users', brandIcon: 'user' },
+    { name: 'Giám sát khóa học', href: '/admin/courses', brandIcon: 'course' },
     { name: 'Cài đặt', href: '/admin/settings', icon: Settings },
   ];
 
@@ -36,11 +39,8 @@ const AdminLayout = () => {
       {/* Sidebar */}
       <div className="w-64 bg-[#045e3f] text-white flex flex-col fixed h-full z-10">
         <div className="p-6">
-          <Link to="/" className="flex items-center gap-2 mb-2 hover:opacity-90 transition-opacity">
-            <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-              <span className="text-[#045e3f] font-black text-xl">E</span>
-            </div>
-            <span className="font-bold text-xl tracking-wide text-white">EduLingo</span>
+          <Link to="/" aria-label={`${BRAND.name} - Trang chủ`} className="inline-flex items-center min-h-[44px] mb-1 hover:opacity-90 transition-opacity">
+            <Logo variant="full" size="sm" tone="light" />
           </Link>
           <p className="text-green-200 text-xs font-semibold px-1">Bảng điều khiển quản trị</p>
         </div>
@@ -57,7 +57,7 @@ const AdminLayout = () => {
                   : 'text-green-100 hover:bg-[#066a48] hover:text-white'
                   }`}
               >
-                <item.icon size={18} />
+                {item.brandIcon ? <Icon name={item.brandIcon} size={18} /> : <item.icon size={18} />}
                 {item.name}
               </Link>
             );

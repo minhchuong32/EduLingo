@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { User } from 'lucide-react';
+import Logo from '../../brand/Logo';
+import { BRAND } from '../../../config/brand';
 import { useNotifications } from '../../../hooks/useNotifications';
 import NotificationDropdown from '../User/components/NotificationDropdown';
 
@@ -39,11 +41,8 @@ const TeacherHeader = ({ user, handleLogout }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to="/teacher/dashboard" className="flex items-center gap-2">
-            <svg className="w-8 h-8 text-[#1f3f2d]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3L1 9L4 10.63V15C4 16.66 7.58 18 12 18C16.42 18 20 16.66 20 15V10.63L23 9L12 3ZM12 16.5C8.69 16.5 5.5 15.54 5.5 14.5C5.5 13.46 8.69 12.5 12 12.5C15.31 12.5 18.5 13.46 18.5 14.5C18.5 15.54 15.31 16.5 12 16.5Z" />
-            </svg>
-            <span className="text-lg font-bold text-[#1f3f2d] tracking-tight">EduLingo</span>
+          <Link to="/" aria-label={`${BRAND.name} - Trang chủ`} className="min-h-[44px] inline-flex items-center">
+            <Logo variant="full" size="sm" />
           </Link>
  
           {/* Desktop Nav */}

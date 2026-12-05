@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import Logo from '../../brand/Logo';
+import { BRAND } from '../../../config/brand';
 
 const Footer = () => {
   return (
@@ -8,14 +10,11 @@ const Footer = () => {
           
           {/* Brand Info */}
           <div className="md:col-span-12 lg:col-span-4">
-            <Link to="/" className="flex items-center gap-2 mb-6">
-              <svg className="w-8 h-8 text-[#1f3f2d]" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 3L1 9L4 10.63V15C4 16.66 7.58 18 12 18C16.42 18 20 16.66 20 15V10.63L23 9L12 3ZM12 16.5C8.69 16.5 5.5 15.54 5.5 14.5C5.5 13.46 8.69 12.5 12 12.5C15.31 12.5 18.5 13.46 18.5 14.5C18.5 15.54 15.31 16.5 12 16.5Z"/>
-              </svg>
-              <span className="text-xl font-bold text-[#1f3f2d] tracking-tight">EduLingo</span>
+            <Link to="/" aria-label={`${BRAND.name} - Trang chủ`} className="inline-flex items-center min-h-[44px] mb-4">
+              <Logo variant="full" size="lg" />
             </Link>
             <p className="text-sm text-gray-600 mb-8 max-w-sm leading-relaxed">
-              Nền tảng học Tiếng Anh thông minh giúp bạn trau dồi ngôn ngữ nhanh chóng, vượt qua rào cản giao tiếp và mở khóa tri thức không giới hạn.
+              {BRAND.tagline}. Nền tảng học Tiếng Anh thông minh giúp bạn trau dồi ngôn ngữ nhanh chóng và hiệu quả.
             </p>
             {/* Socials */}
             <div className="flex space-x-4">
@@ -73,7 +72,7 @@ const Footer = () => {
         
         <div className="pt-8 border-t border-orange-100/50 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-gray-500">
-            © 2026 EduLingo. All rights reserved.
+            © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>
           <div className="flex gap-4">
             <span className="text-sm text-gray-500 hover:text-gray-900 cursor-pointer transition-colors">Tiếng Việt</span>

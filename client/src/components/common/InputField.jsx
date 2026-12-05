@@ -25,7 +25,7 @@ const InputField = ({ label, labelRight, id, type = 'text', placeholder, value, 
         <input
           id={id}
           type={type}
-          className={`w-full ${icon ? 'pl-10' : 'px-4'} pr-4 py-2 bg-[#F9FAFB] border rounded-lg focus:ring-1 focus:ring-[#387654] focus:border-[#387654] focus:outline-none transition-colors ${
+          className={`w-full min-h-[44px] text-base ${icon ? 'pl-10' : 'px-4'} pr-4 py-2.5 bg-[#F9FAFB] border rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 focus:outline-none transition-colors ${
             error ? 'border-red-500 bg-red-50' : 'border-gray-200'
           } placeholder-gray-400 text-gray-900`}
           placeholder={placeholder}

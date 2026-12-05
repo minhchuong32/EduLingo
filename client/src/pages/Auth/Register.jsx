@@ -4,7 +4,7 @@ import InputField from '../../components/common/InputField';
 import OtpInput from '../../components/common/OtpInput';
 import Button from '../../components/common/Button';
 import { authService } from '../../services/auth.service';
-import heroImg from '../../assets/hero.png';
+import AuthLayout from '../../components/layout/AuthLayout';
 
 const Register = () => {
   const [formData, setFormData] = useState({ 
@@ -124,45 +124,10 @@ const Register = () => {
   );
 
   return (
-    <div className="flex min-h-screen w-full bg-white font-sans">
-      
-      {/* Left Sidebar */}
-      <div className="hidden lg:flex w-1/2 bg-[#1f3f2d] flex-col justify-center p-12 text-white relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
-        <div className="max-w-md z-10 w-full mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight leading-tight">
-            Bắt đầu hành trình<br />của bạn
-          </h1>
-          <p className="text-[#a0b5a8] text-lg mb-12 max-w-md leading-relaxed">
-            Nâng tầm kỹ năng Tiếng Anh chuyên nghiệp cùng Lexicon. Nơi kết nối tri thức và sự xuất sắc thông qua các chương trình học thuật chuẩn quốc tế.
-          </p>
-          
-          <div className="w-full relative rounded-xl overflow-hidden shadow-2xl mt-4">
-             <img src={heroImg} alt="Illustration" className="w-full h-auto object-cover opacity-90 rounded-xl" />
-          </div>
-        </div>
-      </div>
-
-      {/* Right Sidebar */}
-      <div className="w-full lg:w-1/2 flex flex-col items-center justify-center p-6 sm:p-12 overflow-y-auto">
-        <div className="w-full max-w-md space-y-8 py-8 animate-fade-in-up">
-          
-          {/* Header */}
-          <div className="flex flex-col items-center">
-            <Link to="/" className="flex items-center space-x-2 mb-6 hover:opacity-80 transition-opacity">
-              <svg className="w-8 h-8 text-[#1f3f2d]" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 3L1 9L4 10.63V15C4 16.66 7.58 18 12 18C16.42 18 20 16.66 20 15V10.63L23 9L12 3ZM12 16.5C8.69 16.5 5.5 15.54 5.5 14.5C5.5 13.46 8.69 12.5 12 12.5C15.31 12.5 18.5 13.46 18.5 14.5C18.5 15.54 15.31 16.5 12 16.5Z"/>
-              </svg>
-              <span className="text-xl font-bold text-[#1f3f2d] tracking-tight">EduLingo</span>
-            </Link>
-            <h2 className="text-3xl font-extrabold text-gray-900 text-center tracking-tight leading-tight">
-              Đăng ký tài khoản
-            </h2>
-            <p className="mt-2 text-gray-500 text-center text-sm">
-              Tham gia cùng hàng ngàn học viên ngay hôm nay
-            </p>
-          </div>
-
+    <AuthLayout
+      title="Tạo tài khoản"
+      subtitle="Tham gia cùng hàng ngàn học viên tại EduLingo ngay hôm nay."
+    >
           {/* Toggle Login/Register */}
           <div className="flex p-1 bg-gray-100/80 rounded-xl mb-6">
             <Link to="/login" className="flex-1 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 text-center transition-all">
@@ -205,7 +170,7 @@ const Register = () => {
               id="email"
               type="email"
               label="Địa chỉ Email"
-              placeholder="example@lexicon.edu.vn"
+              placeholder="ban@edulingo.vn"
               value={formData.email}
               onChange={handleChange}
               error={errors.email}
@@ -220,7 +185,7 @@ const Register = () => {
                   type="button" 
                   onClick={handleSendOtp}
                   disabled={isSendingOtp}
-                  className="text-[#2f6345] hover:text-[#1f3f2d] text-sm font-semibold transition-colors disabled:opacity-50"
+                  className="text-brand-600 hover:text-brand-700 text-sm font-semibold transition-colors disabled:opacity-50"
                 >
                   {isSendingOtp ? 'Đang gửi...' : 'Nhận mã OTP'}
                 </button>
@@ -281,7 +246,7 @@ const Register = () => {
             <Button 
               type="submit" 
               isLoading={isLoading} 
-              className="!bg-[#2f6345] hover:!bg-[#1f3f2d] !py-3 !rounded-xl text-base shadow-md w-full transition-all mt-4"
+              className="!bg-brand-600 hover:!bg-brand-700 min-h-[44px] !py-3 !rounded-xl text-base shadow-md w-full transition-all mt-4"
             >
               Tạo tài khoản
             </Button>
@@ -290,9 +255,7 @@ const Register = () => {
           <p className="text-sm text-center text-gray-600 mt-10">
             Đã có tài khoản? <Link to="/login" className="text-[#2f6345] font-bold hover:underline">Đăng nhập</Link>
           </p>
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 
