@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Plus, Search, Filter, Edit2, Trash2, BookOpen,
@@ -65,11 +65,12 @@ const TeacherCourses = () => {
   };
 
   useEffect(() => {
-    fetchStats();
+    Promise.resolve().then(() => fetchStats());
   }, []);
 
   useEffect(() => {
-    fetchCourses();
+    Promise.resolve().then(() => fetchCourses());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, search, activeStatus]);
 
   useEffect(() => {

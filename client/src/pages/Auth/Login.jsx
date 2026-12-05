@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google';
 import InputField from '../../components/common/InputField';
@@ -47,17 +47,18 @@ const Login = () => {
     setIsLoading(true);
     try {
       const response = await authService.login(formData.identifier, formData.password);
+      const redirectUrl = response.data?.redirect_url || response.redirect_url;
 
-      if (response.redirect_url) {
+      if (redirectUrl) {
         localStorage.setItem('isLoggedIn', 'true');
-        const role = response.redirect_url.includes('admin') ? 'admin'
-          : response.redirect_url.includes('teacher') ? 'teacher'
+        const role = redirectUrl.includes('admin') ? 'admin'
+          : redirectUrl.includes('teacher') ? 'teacher'
           : 'user';
         localStorage.setItem('role', role);
         if (role === 'admin') {
           navigate('/admin/dashboard');
         } else {
-          navigate(response.redirect_url);
+          navigate(redirectUrl);
         }
       } else {
         navigate('/');
@@ -74,16 +75,18 @@ const Login = () => {
     setIsLoading(true);
     try {
       const response = await authService.googleLogin(credential);
-      if (response.redirect_url) {
+      const redirectUrl = response.data?.redirect_url || response.redirect_url;
+
+      if (redirectUrl) {
         localStorage.setItem('isLoggedIn', 'true');
-        const role = response.redirect_url.includes('admin') ? 'admin'
-          : response.redirect_url.includes('teacher') ? 'teacher'
+        const role = redirectUrl.includes('admin') ? 'admin'
+          : redirectUrl.includes('teacher') ? 'teacher'
           : 'user';
         localStorage.setItem('role', role);
         if (role === 'admin') {
           navigate('/admin/dashboard');
         } else {
-          navigate(response.redirect_url);
+          navigate(redirectUrl);
         }
       } else {
         navigate('/');

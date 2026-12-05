@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, FileText, Edit } from 'lucide-react';
 import { gradeAttempt } from '../../../services/api';
-import { toast } from '../../../components/common/Toast';
+import { toast } from '../../../utils/toast';
 
 const GradingModal = ({ submission, onClose, onSuccess }) => {
   const [score, setScore] = useState('');

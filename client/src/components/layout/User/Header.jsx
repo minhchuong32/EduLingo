@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { authService } from '../../../services/auth.service';
-import { ShoppingCart, Bell } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import { useNotifications } from '../../../hooks/useNotifications';
 import NotificationDropdown from './components/NotificationDropdown';
 

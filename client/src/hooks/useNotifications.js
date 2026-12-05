@@ -1,15 +1,20 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import io from "socket.io-client";
 import { notificationService } from "../services/notification.service";
+import axiosInstance, { getAccessToken, setAccessToken } from "../services/axiosInstance";
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8081";
+const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL ||
+  (import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL.replace(/\/api\/v1\/?$/, "")
+    : "http://localhost:8080");
 
 export const useNotifications = (isLoggedIn) => {
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const socketRef = useRef(null);
 
-  const fetchInitialData = async () => {
+  const fetchInitialData = useCallback(async () => {
     try {
       const history = await notificationService.getNotifications();
       setNotifications(history);
@@ -18,7 +23,7 @@ export const useNotifications = (isLoggedIn) => {
     } catch (error) {
       console.error("Failed to load notifications history:", error);
     }
-  };
+  }, []);
 
   const markAllRead = async () => {
     try {
@@ -52,45 +57,58 @@ export const useNotifications = (isLoggedIn) => {
         socketRef.current.disconnect();
         socketRef.current = null;
       }
-      setNotifications([]);
-      setUnreadCount(0);
       return;
     }
 
-    fetchInitialData();
+    let isCancelled = false;
 
-    // Initialize socket connection with credentials (cookie propagation)
-    const socket = io(BACKEND_URL, {
-      withCredentials: true,
-      transports: ["websocket", "polling"],
-    });
+    const initRealtime = async () => {
+      await fetchInitialData();
 
-    socketRef.current = socket;
+      let token = getAccessToken();
+      if (!token) {
+        try {
+          const refreshRes = await axiosInstance.post("/auth/refresh-token");
+          token = refreshRes?.data?.accessToken || null;
+          setAccessToken(token);
+        } catch {
+          return;
+        }
+      }
 
-    socket.on("connect", () => {
-      console.log("Connected to notifications WebSocket.");
-    });
+      if (isCancelled || !token) return;
 
-    socket.on("notification", (newNotif) => {
-      console.log("New real-time notification:", newNotif);
-      // Prepend to top of state list
-      setNotifications((prev) => [newNotif, ...prev]);
-      setUnreadCount((prev) => prev + 1);
-    });
+      const socket = io(SOCKET_URL, {
+        auth: { token },
+        transports: ["websocket", "polling"],
+      });
 
-    socket.on("connect_error", (error) => {
-      console.error("WebSocket connection error:", error);
-    });
+      socketRef.current = socket;
+
+      socket.on("notification", (newNotif) => {
+        setNotifications((prev) => [newNotif, ...prev]);
+        setUnreadCount((prev) => prev + 1);
+      });
+
+      socket.on("connect_error", (error) => {
+        console.error("WebSocket connection error:", error.message);
+      });
+    };
+
+    initRealtime();
 
     return () => {
-      socket.disconnect();
-      socketRef.current = null;
+      isCancelled = true;
+      if (socketRef.current) {
+        socketRef.current.disconnect();
+        socketRef.current = null;
+      }
     };
-  }, [isLoggedIn]);
+  }, [isLoggedIn, fetchInitialData]);
 
   return {
-    notifications,
-    unreadCount,
+    notifications: isLoggedIn ? notifications : [],
+    unreadCount: isLoggedIn ? unreadCount : 0,
     markAllRead,
     markRead,
     refresh: fetchInitialData,

@@ -1,23 +1,25 @@
 const redis = require("redis");
+const env = require("./env");
+const logger = require("../utils/logger");
 
-const redisUrl = process.env.REDIS_URL || "redis://localhost:6379";
+const redisUrl = env.redisUrl;
 let redisClient = null;
 
 class DummyRedisClient {
   constructor() {
     this.isMock = true;
   }
-  on(event, handler) {
-    // Event listeners registration (e.g. error)
+  on() {
+    // No-op in mock mode
   }
   async connect() {
     // Already simulated connected
   }
   async xAdd(stream, id, fields) {
-    console.log(`[Mock Redis xAdd] stream: ${stream}, id: ${id}, fields:`, fields);
+    logger.debug(`[Mock Redis xAdd] stream: ${stream}, id: ${id}`, fields);
     return "12345-0";
   }
-  async xGroupCreate(stream, group, id, options) {
+  async xGroupCreate() {
     // Simulate consumer group creation
   }
   async xReadGroup(group, consumer, streams, options) {
@@ -25,14 +27,16 @@ class DummyRedisClient {
     await new Promise((resolve) => setTimeout(resolve, blockTime));
     return null;
   }
-  async xAck(stream, group, id) {
+  async xAck() {
     // Simulate acknowledgement
   }
 }
 
 const connectRedis = async () => {
-  if (process.env.REDIS_URL === "mock") {
-    console.warn("⚠️ REDIS_URL is explicitly set to 'mock'. Notification features will run in OFFLINE/MOCKED mode.");
+  if (redisUrl === "mock" || !process.env.REDIS_URL) {
+    logger.warn(
+      "REDIS_URL is not configured or set to 'mock'. Running in DummyRedisClient (in-memory/mocked) mode — notification streams will NOT persist across restarts."
+    );
     redisClient = new DummyRedisClient();
     return redisClient;
   }
@@ -42,28 +46,28 @@ const connectRedis = async () => {
       url: redisUrl,
       socket: {
         reconnectStrategy: (retries) => {
-          // Stop trying to reconnect after 3 attempts on start/failure
           if (retries > 2) {
             return new Error("Redis connection/reconnection failed.");
           }
-          return 1000; // retry after 1s
+          return 1000;
         },
       },
     });
 
     client.on("error", (err) => {
-      // Only log if we haven't already fallen back to mock client
       if (redisClient !== client && !(redisClient instanceof DummyRedisClient)) {
-        console.error("Redis Client Error:", err);
+        logger.error("Redis Client Error:", err.message);
       }
     });
 
     await client.connect();
-    console.log("Connected to Redis successfully.");
+    logger.info("Connected to Redis successfully.");
     redisClient = client;
     return redisClient;
   } catch (error) {
-    console.warn("⚠️ Failed to connect to Redis on startup. Falling back to Mock Redis Client.");
+    logger.warn(
+      `Failed to connect to Redis (${error.message}). Falling back to DummyRedisClient — notification streams are disabled/mocked.`
+    );
     redisClient = new DummyRedisClient();
     return redisClient;
   }
@@ -71,7 +75,7 @@ const connectRedis = async () => {
 
 const getRedisClient = () => {
   if (!redisClient) {
-    console.warn("⚠️ Redis client not initialized. Returning Mock Redis Client.");
+    logger.warn("Redis client not initialized. Returning DummyRedisClient.");
     redisClient = new DummyRedisClient();
   }
   return redisClient;
@@ -81,4 +85,3 @@ module.exports = {
   connectRedis,
   getRedisClient,
 };
-

@@ -1,11 +1,45 @@
-const User = require("../models/User");
+const crypto = require("crypto");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { OAuth2Client } = require("google-auth-library");
-const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+const User = require("../models/User");
+const env = require("../config/env");
 const hashPassword = require("../utils/hashPassword");
 const emailService = require("./emailService");
 const otpService = require("./otpService");
+
+const googleClient = new OAuth2Client(env.googleClientId);
+
+const hashToken = (token) =>
+  crypto.createHash("sha256").update(token).digest("hex");
+
+const getRedirectUrl = (role) => {
+  if (role === "admin") return "/admin/dashboard";
+  if (role === "teacher") return "/teacher/dashboard";
+  return "/user/profile";
+};
+
+const issueTokensForUser = async (user) => {
+  const payload = { id: user._id.toString(), role: user.role };
+  const accessToken = jwt.sign(payload, env.jwtSecret, { expiresIn: "15m" });
+  const refreshToken = jwt.sign(payload, env.refreshSecret, { expiresIn: "7d" });
+
+  user.refreshTokenHash = hashToken(refreshToken);
+  user.lastLogin = new Date();
+  await user.save();
+
+  return {
+    accessToken,
+    refreshToken,
+    redirect_url: getRedirectUrl(user.role),
+    user: {
+      id: user._id,
+      username: user.username,
+      email: user.email,
+      role: user.role,
+    },
+  };
+};
 
 const loginUser = async (identifier, password) => {
   const user = await User.findOne({
@@ -29,28 +63,11 @@ const loginUser = async (identifier, password) => {
     throw new Error("UNAUTHORIZED");
   }
 
-  user.lastLogin = new Date();
-  await user.save();
-
-  const payload = { id: user._id, role: user.role };
-  const accessToken = jwt.sign(payload, process.env.JWT_SECRET, {
-    expiresIn: "15m",
-  });
-  const refreshToken = jwt.sign(
-    payload,
-    process.env.REFRESH_SECRET || process.env.JWT_SECRET,
-    { expiresIn: "7d" },
-  );
-
-  let redirect_url = user.role === "admin" ? "/admin/courses"
-    : user.role === "teacher" ? "/teacher/dashboard"
-      : "/user/profile";
-
-  return { accessToken, refreshToken, redirect_url };
+  return issueTokensForUser(user);
 };
 
 const registerUser = async (userData) => {
-  const { username, email, password, role } = userData;
+  const { username, email, password } = userData;
 
   const existingUser = await User.findOne({ $or: [{ email }, { username }] });
   if (existingUser) {
@@ -65,7 +82,7 @@ const registerUser = async (userData) => {
     username,
     email,
     password: hashedPassword,
-    role: role || 'user',
+    role: "user", // Luôn gán 'user', chặn leo thang đặc quyền
     isVerified: false,
     otp: { code: hashedOtp, expiresAt },
   });
@@ -115,7 +132,6 @@ const verifyOtp = async (email, otpCode) => {
     throw new Error("INVALID_OTP");
   }
 
-  // Nếu là luồng đăng ký (chưa verify)
   if (!user.isVerified) {
     user.isVerified = true;
     user.otp = undefined;
@@ -123,11 +139,10 @@ const verifyOtp = async (email, otpCode) => {
     return { message: "Xác thực tài khoản thành công!" };
   }
 
-  // Nếu là luồng quên mật khẩu (đã verify rồi)
   const resetToken = jwt.sign(
     { id: user._id, purpose: "reset_password" },
-    process.env.JWT_SECRET,
-    { expiresIn: "10m" },
+    env.jwtSecret,
+    { expiresIn: "10m" }
   );
 
   return { resetToken };
@@ -136,7 +151,7 @@ const verifyOtp = async (email, otpCode) => {
 const resetPassword = async (resetToken, newPassword) => {
   let decoded;
   try {
-    decoded = jwt.verify(resetToken, process.env.JWT_SECRET);
+    decoded = jwt.verify(resetToken, env.jwtSecret);
   } catch {
     throw new Error("INVALID_TOKEN");
   }
@@ -152,20 +167,21 @@ const resetPassword = async (resetToken, newPassword) => {
 
   user.password = await bcrypt.hash(newPassword, 10);
   user.otp = undefined;
+  user.refreshTokenHash = null;
   await user.save();
 };
 
 const loginWithGoogle = async (googleIdToken) => {
-  const ticket = await client.verifyIdToken({
+  const ticket = await googleClient.verifyIdToken({
     idToken: googleIdToken,
-    audience: process.env.GOOGLE_CLIENT_ID,
+    audience: env.googleClientId,
   });
 
   const payload = ticket.getPayload();
   const { sub: googleId, email, name, picture } = payload;
 
   let user = await User.findOne({
-    $or: [{ googleId: googleId }, { email: email }],
+    $or: [{ googleId }, { email }],
   });
 
   if (!user) {
@@ -174,8 +190,8 @@ const loginWithGoogle = async (googleIdToken) => {
 
     user = await User.create({
       username: `${baseUsername}_${randomSuffix}`,
-      email: email,
-      googleId: googleId,
+      email,
+      googleId,
       isVerified: true,
       role: "user",
       profile: {
@@ -193,24 +209,55 @@ const loginWithGoogle = async (googleIdToken) => {
     }
   }
 
-  user.lastLogin = new Date();
+  return issueTokensForUser(user);
+};
+
+const refreshAccessToken = async (refreshToken) => {
+  if (!refreshToken) {
+    throw new Error("INVALID_REFRESH_TOKEN");
+  }
+
+  let decoded;
+  try {
+    decoded = jwt.verify(refreshToken, env.refreshSecret);
+  } catch {
+    throw new Error("INVALID_REFRESH_TOKEN");
+  }
+
+  const user = await User.findById(decoded.id).select("+refreshTokenHash");
+  if (!user || user.isBanned) {
+    throw new Error("INVALID_REFRESH_TOKEN");
+  }
+
+  const incomingHash = hashToken(refreshToken);
+  if (!user.refreshTokenHash || user.refreshTokenHash !== incomingHash) {
+    // Reuse detection: invalidate stored token
+    user.refreshTokenHash = null;
+    await user.save();
+    throw new Error("INVALID_REFRESH_TOKEN");
+  }
+
+  const payload = { id: user._id.toString(), role: user.role };
+  const newAccessToken = jwt.sign(payload, env.jwtSecret, { expiresIn: "15m" });
+  const newRefreshToken = jwt.sign(payload, env.refreshSecret, { expiresIn: "7d" });
+
+  user.refreshTokenHash = hashToken(newRefreshToken);
   await user.save();
 
-  const tokenPayload = { id: user._id, role: user.role };
-  const accessToken = jwt.sign(tokenPayload, process.env.JWT_SECRET, {
-    expiresIn: "15m",
-  });
-  const refreshToken = jwt.sign(
-    tokenPayload,
-    process.env.REFRESH_SECRET || process.env.JWT_SECRET,
-    { expiresIn: "7d" },
-  );
+  return {
+    accessToken: newAccessToken,
+    refreshToken: newRefreshToken,
+  };
+};
 
-  let redirect_url = user.role === "admin" ? "/admin/courses"
-    : user.role === "teacher" ? "/teacher/dashboard"
-      : "/user/profile";
-
-  return { accessToken, refreshToken, redirect_url };
+const logoutUser = async (refreshToken) => {
+  if (!refreshToken) return;
+  try {
+    const decoded = jwt.verify(refreshToken, env.refreshSecret);
+    await User.findByIdAndUpdate(decoded.id, { refreshTokenHash: null });
+  } catch {
+    // Ignore expired/invalid refresh token on logout
+  }
 };
 
 module.exports = {
@@ -220,4 +267,6 @@ module.exports = {
   verifyOtp,
   resetPassword,
   loginWithGoogle,
+  refreshAccessToken,
+  logoutUser,
 };

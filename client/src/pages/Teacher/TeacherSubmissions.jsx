@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Search, Clock, CheckCircle, FileText, ArrowLeft, Filter } from 'lucide-react';
 import { getTeacherPendingSubmissions } from '../../services/api';
 import GradingModal from './components/GradingModal';

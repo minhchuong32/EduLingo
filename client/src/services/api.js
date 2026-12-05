@@ -1,29 +1,29 @@
-const BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8081";
+import axiosInstance from "./axiosInstance";
 
 export const apiCall = async (endpoint, options = {}) => {
-  const url = `${BASE_URL}${endpoint}`;
+  const cleanEndpoint = endpoint.startsWith("/v1/")
+    ? endpoint.slice(3)
+    : endpoint === "/v1"
+      ? "/"
+      : endpoint;
 
-  const defaultHeaders = {
-    "Content-Type": "application/json",
-  };
+  const method = (options.method || "GET").toUpperCase();
+  let data = options.body;
 
-  const config = {
-    credentials: "include",
-    ...options,
-    headers: {
-      ...(options.body instanceof FormData ? {} : defaultHeaders),
-      ...options.headers,
-    },
-  };
-
-  const response = await fetch(url, config);
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(data.message || "Có lỗi xảy ra từ máy chủ");
+  if (typeof data === "string") {
+    try {
+      data = JSON.parse(data);
+    } catch {
+      // Keep raw string if not JSON
+    }
   }
 
-  return data;
+  return axiosInstance.request({
+    url: cleanEndpoint,
+    method,
+    data,
+    headers: options.headers,
+  });
 };
 
 export const getHomeData = async () => {

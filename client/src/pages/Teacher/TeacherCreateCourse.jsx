@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Check, ChevronRight, ChevronDown, Upload, Image as ImageIcon, Video,
-  Plus, Edit2, Trash2, Settings, BookOpen, AlertCircle, FileText, CheckCircle,
-  Star, Clock, TrendingUp
-} from 'lucide-react';
+  Check, ChevronDown, Image as ImageIcon, Video,
+  Plus, Edit2, Trash2, BookOpen, AlertCircle, FileText, CheckCircle,
+  Star, } from 'lucide-react';
 import { createCourse, createLesson, submitCourse, uploadImageAPI } from '../../services/api';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 const STEPS = [
   { id: 1, title: 'Thông tin cơ bản' },
@@ -462,7 +461,7 @@ const TeacherCreateCourse = () => {
           </button>
         </div>
 
-        {formData.sections.map((section, idx) => (
+        {formData.sections.map((section) => (
           <div key={section.id} className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
             <div className="flex items-center justify-between p-4 bg-gray-50 border-b border-gray-100">
               <div className="flex items-center gap-3">

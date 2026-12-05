@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
   Star, Users, Settings, Plus, Edit2, ChevronDown, ChevronRight,
-  Video, FileText, CheckCircle, LayoutList, Trash2, Image as ImageIcon
+  Video, FileText, CheckCircle, Trash2, Image as ImageIcon
 } from 'lucide-react';
 import AddLessonForm from './components/AddLessonForm';
 import AddAssignmentForm from './components/AddAssignmentForm';
 import AddQuizForm from './components/AddQuizForm';
 import LessonAttempts from './components/LessonAttempts';
 import { getCourseById, getLessonsByCourse, createLesson, deleteLesson, updateCourse, getCourseStudents, uploadImageAPI } from '../../services/api';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 const TeacherCourseDetail = () => {
   const { id } = useParams();
@@ -82,7 +82,7 @@ const TeacherCourseDetail = () => {
       rawLessons.forEach((lesson) => {
         if (lesson.type === 'quiz') {
           let desc = {};
-          try { desc = JSON.parse(lesson.description || '{}'); } catch (e) {}
+          try { desc = JSON.parse(lesson.description || '{}'); } catch { /* ignore parse error */ }
           
           if (desc.isExercise !== false && desc.subType) {
             parsedExercises.push(lesson);
@@ -163,7 +163,8 @@ const TeacherCourseDetail = () => {
   };
 
   useEffect(() => {
-    fetchData();
+    Promise.resolve().then(() => fetchData());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, view]); // Reload when view changes to list
 
   const toggleSection = (sectionId) => {
@@ -447,7 +448,7 @@ const TeacherCourseDetail = () => {
                                   <p className="text-xs text-gray-500 mt-0.5">
                                     {(() => {
                                       let desc = {};
-                                      try { desc = JSON.parse(ex.description || '{}'); } catch(e) {}
+                                      try { desc = JSON.parse(ex.description || '{}'); } catch { /* ignore parse error */ }
                                       return desc.subType === 'quiz' ? 'Bài tập trắc nghiệm' : 'Bài tập tự luận';
                                     })()}
                                   </p>

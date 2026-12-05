@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowLeft, Users, CheckCircle2, AlertCircle } from 'lucide-react';
 import { getLessonAttemptsByTeacher } from '../../../services/api';
-import { toast } from '../../../components/common/Toast';
+import { toast } from '../../../utils/toast';
 import GradingModal from './GradingModal';
 
 const LessonAttempts = ({ courseId, lesson, onBack }) => {
@@ -9,7 +9,7 @@ const LessonAttempts = ({ courseId, lesson, onBack }) => {
   const [loading, setLoading] = useState(true);
   const [selectedAttempt, setSelectedAttempt] = useState(null);
 
-  const desc = lesson.description ? (() => { try { return JSON.parse(lesson.description); } catch(e) { return {}; } })() : {};
+  const desc = lesson.description ? (() => { try { return JSON.parse(lesson.description); } catch { return {}; } })() : {};
   const isEssay = desc.subType === 'essay';
   useEffect(() => {
     const fetchAttempts = async () => {
@@ -30,7 +30,7 @@ const LessonAttempts = ({ courseId, lesson, onBack }) => {
         }
         
         setAttempts(uniqueAttempts);
-      } catch (error) {
+      } catch {
         toast.error("Không thể tải danh sách bài nộp");
       } finally {
         setLoading(false);

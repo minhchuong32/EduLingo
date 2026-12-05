@@ -1,8 +1,8 @@
-import { RouterProvider } from 'react-router-dom';
-import { Provider } from 'react-redux';
-import { store } from './store';
-import { router } from './router';
-import { ToastContainer } from './components/common/Toast';
+import { RouterProvider } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "./app/store";
+import { router } from "./app/router";
+import { ToastContainer } from "./components/common/Toast";
 
 function App() {
   return (
@@ -10,7 +10,7 @@ function App() {
       <RouterProvider router={router} />
       <ToastContainer />
     </Provider>
-  )
+  );
 }
 
-export default App
+export default App;

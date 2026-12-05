@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import { getCourses } from '../../services/api';
 import CourseCard from '../../components/common/CourseCard';
 
@@ -64,7 +63,8 @@ const CourseList = () => {
   };
 
   useEffect(() => {
-    fetchCoursesData();
+    Promise.resolve().then(() => fetchCoursesData());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, search, category, level, priceType, sortBy]);
 
   // Debounce search input

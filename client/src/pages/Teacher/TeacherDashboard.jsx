@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   TrendingUp, Users, Star, BookOpen, MessageSquare,
   Plus, ArrowRight, ChevronDown, Clock, CheckCircle
@@ -8,6 +8,31 @@ import { getTeacherDashboard, getTeacherCourses } from '../../services/api';
 import { authService } from '../../services/auth.service';
 import GradingModal from './components/GradingModal';
 import ReplyReviewModal from './components/ReplyReviewModal';
+
+const StatCard = ({ icon: Icon, label, value, sub, color = 'green', badge }) => (
+  <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+    <div className="flex items-start justify-between mb-3">
+      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+        color === 'green' ? 'bg-green-50 text-green-700'
+        : color === 'yellow' ? 'bg-yellow-50 text-yellow-600'
+        : color === 'blue' ? 'bg-blue-50 text-blue-600'
+        : 'bg-red-50 text-red-600'
+      }`}>
+        <Icon size={20} />
+      </div>
+      {badge && (
+        <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
+          badge === 'up' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'
+        }`}>
+          {badge === 'up' ? '↑ 12%' : '↓ 3%'}
+        </span>
+      )}
+    </div>
+    <p className="text-2xl font-extrabold text-gray-900 mb-1">{value}</p>
+    <p className="text-sm font-semibold text-gray-500">{label}</p>
+    {sub && <p className="text-xs text-gray-400 mt-1">{sub}</p>}
+  </div>
+);
 
 const TeacherDashboard = () => {
   const [data, setData] = useState(null);
@@ -37,8 +62,6 @@ const TeacherDashboard = () => {
 
     return date.toLocaleDateString('vi-VN');
   };
-
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchAllData = async () => {
@@ -80,30 +103,6 @@ const TeacherDashboard = () => {
     return `${num.toLocaleString('vi-VN')}đ`;
   };
 
-  const StatCard = ({ icon: Icon, label, value, sub, color = 'green', badge }) => (
-    <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between mb-3">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-          color === 'green' ? 'bg-green-50 text-green-700'
-          : color === 'yellow' ? 'bg-yellow-50 text-yellow-600'
-          : color === 'blue' ? 'bg-blue-50 text-blue-600'
-          : 'bg-red-50 text-red-600'
-        }`}>
-          <Icon size={20} />
-        </div>
-        {badge && (
-          <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-            badge === 'up' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'
-          }`}>
-            {badge === 'up' ? '↑ 12%' : '↓ 3%'}
-          </span>
-        )}
-      </div>
-      <p className="text-2xl font-extrabold text-gray-900 mb-1">{value}</p>
-      <p className="text-sm font-semibold text-gray-500">{label}</p>
-      {sub && <p className="text-xs text-gray-400 mt-1">{sub}</p>}
-    </div>
-  );
 
   if (loading) {
     return (
@@ -119,7 +118,6 @@ const TeacherDashboard = () => {
   const overview = data?.overview || {};
   const monthlyRevenue = data?.monthlyRevenue || [];
   const studentsByCourse = data?.studentsByCourse || [];
-  const topCourses = data?.topCourses || [];
 
   const maxBarHeight = Math.max(...monthlyRevenue.map(m => m.revenue), 1);
 

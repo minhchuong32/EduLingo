@@ -1,15 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import {
-  BookOpen, PlusCircle, Edit2, Trash2, ChevronDown, ChevronRight,
+  PlusCircle, Edit2, Trash2, ChevronDown, ChevronRight,
   FileText, CheckSquare, ListChecks, Search, Settings, Video, LayoutList
 } from 'lucide-react';
 import { getCourseById, getLessonsByCourse, createLesson, deleteLesson } from '../../services/api';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 const TeacherCourseContent = () => {
   const { id: courseId } = useParams();
-  const navigate = useNavigate();
 
   const [course, setCourse] = useState(null);
   const [lessons, setLessons] = useState([]);

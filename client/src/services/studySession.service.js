@@ -1,12 +1,12 @@
 import { apiCall } from './api';
-import { toast } from '../components/common/Toast';
+import { toast } from '../utils/toast';
 
 const getQueue = () => {
   const queueStr = localStorage.getItem("offline_study_sessions_queue");
   if (!queueStr) return [];
   try {
     return JSON.parse(queueStr);
-  } catch (e) {
+  } catch {
     return [];
   }
 };

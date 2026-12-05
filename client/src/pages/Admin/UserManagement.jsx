@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   Users, Zap, Lock, Search, ChevronDown,
   Eye, Ban, CheckCircle2, X, UserCheck,
   Loader2, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { getAdminUsers, getAdminUserStats, getAdminUserDetail, toggleBanUser } from '../../services/api';
-import { toast } from '../../components/common/Toast';
+import { toast } from '../../utils/toast';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 const formatTimeAgo = (dateStr) => {
@@ -60,7 +60,7 @@ const UserDetailModal = ({ userId, onClose, onBanToggle }) => {
       }
     };
     load();
-  }, [userId]);
+  }, [userId, onClose]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
@@ -189,14 +189,11 @@ const UserManagement = () => {
     }
   }, [activeTab, page, statusFilter, search]);
 
-  useEffect(() => { fetchStats(); }, [fetchStats]);
-  useEffect(() => {
-    setPage(1);
-  }, [activeTab, statusFilter, search]);
-  useEffect(() => { fetchUsers(); }, [fetchUsers]);
+  useEffect(() => { Promise.resolve().then(() => fetchStats()); }, [fetchStats]);
+  useEffect(() => { Promise.resolve().then(() => fetchUsers()); }, [fetchUsers]);
 
   // ── Handle ban toggle ──
-  const handleBanToggle = async (userId, isBanned) => {
+  const handleBanToggle = async (userId) => {
     try {
       const res = await toggleBanUser(userId);
       toast.success(res.message);

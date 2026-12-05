@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Outlet } from 'react-router-dom';
 import { authService } from '../../../services/auth.service';
 import TeacherHeader from './TeacherHeader';
@@ -33,7 +33,7 @@ const TeacherLayout = () => {
   }, [navigate]);
 
   const handleLogout = async () => {
-    try { await authService.logout(); } catch {}
+    try { await authService.logout(); } catch { /* ignore logout error */ }
     localStorage.removeItem('isLoggedIn');
     localStorage.removeItem('role');
     setUser(null);

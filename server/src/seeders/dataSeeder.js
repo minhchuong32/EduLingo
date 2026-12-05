@@ -15,7 +15,7 @@ const { StudySession, SessionAnswer } = require("../models/StudySession");
 const CardProgress = require("../models/CardProgress");
 const UserStreak = require("../models/UserStreak");
 const UserStudyProgress = require("../models/UserStudyProgress");
-const connectDB = require("../config/configdb");
+const connectDB = require("../config/db");
 
 // IMPORT DỮ LIỆU TỪ FILE FLASHCARD_SEED_DATA.JS
 const { allSets } = require("./flashcard_seed_data");

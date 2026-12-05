@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { getCourseReviews, submitCourseReview } from '../../../services/api';
-import { toast } from '../../../components/common/Toast';
+import { toast } from '../../../utils/toast';
 import { Star } from 'lucide-react';
 
 const CourseReviews = ({ courseId, isEnrolled, onReviewSubmitted }) => {
@@ -28,8 +28,9 @@ const CourseReviews = ({ courseId, isEnrolled, onReviewSubmitted }) => {
 
   useEffect(() => {
     if (courseId) {
-      fetchReviews(1);
+      Promise.resolve().then(() => fetchReviews(1));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [courseId]);
 
   const handleSubmit = async (e) => {
