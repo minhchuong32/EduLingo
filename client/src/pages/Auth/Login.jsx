@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google';
 import InputField from '../../components/common/InputField';
@@ -11,6 +11,27 @@ const Login = () => {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState('');
+  const googleWrapperRef = useRef(null);
+  const [googleBtnWidth, setGoogleBtnWidth] = useState(() =>
+    typeof window !== 'undefined' ? Math.min(400, Math.max(240, window.innerWidth - 48)) : 320
+  );
+
+  useEffect(() => {
+    const el = googleWrapperRef.current;
+    if (!el) return;
+
+    const updateWidth = () => {
+      const measured = Math.floor(el.getBoundingClientRect().width);
+      if (measured > 0) {
+        setGoogleBtnWidth(Math.min(400, Math.max(220, measured)));
+      }
+    };
+
+    updateWidth();
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const navigate = useNavigate();
 
@@ -185,7 +206,7 @@ const Login = () => {
           </div>
 
           {/* Social Logins */}
-          <div className="w-full flex justify-center">
+          <div ref={googleWrapperRef} className="w-full flex justify-center overflow-hidden">
             <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || 'YOUR_GOOGLE_CLIENT_ID'}>
               <div className="flex justify-center w-full">
                 <GoogleLogin
@@ -200,7 +221,7 @@ const Login = () => {
                   size="large"
                   text="continue_with"
                   shape="pill"
-                  width="400"
+                  width={String(googleBtnWidth)}
                 />
               </div>
             </GoogleOAuthProvider>
