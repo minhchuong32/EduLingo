@@ -87,17 +87,17 @@ const FlashcardList = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-24 pb-12" onClick={() => setActiveDropdown(null)}>
+    <div className="min-h-screen bg-gray-50 pt-20 md:pt-24 pb-12" onClick={() => setActiveDropdown(null)}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-3 sm:gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold text-[#1f3f2d] tracking-tight">Thư viện Flashcard</h1>
-            <p className="mt-2 text-gray-600">Khám phá và học từ vựng hiệu quả qua các bộ flashcard.</p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1f3f2d] tracking-tight">Thư viện Flashcard</h1>
+            <p className="mt-1 sm:mt-2 text-sm sm:text-base text-gray-600">Khám phá và học từ vựng hiệu quả qua các bộ flashcard.</p>
           </div>
           {activeTab === 'private' && (
             <button 
               onClick={() => setShowCreateModal(true)}
-              className="px-6 py-2.5 bg-[#1f3f2d] text-white rounded-xl font-semibold hover:bg-[#152a1e] transition-all shadow-lg shadow-green-900/20 flex items-center gap-2"
+              className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#1f3f2d] text-white rounded-xl font-semibold hover:bg-[#152a1e] transition-all shadow-lg shadow-green-900/20 flex items-center gap-2"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -108,11 +108,11 @@ const FlashcardList = () => {
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-gray-200 mb-8">
-          <nav className="-mb-px flex space-x-8">
+        <div className="border-b border-gray-200 mb-6 sm:mb-8 overflow-x-auto scrollbar-none">
+          <nav className="-mb-px flex space-x-5 sm:space-x-8 min-w-max">
             <button
               onClick={() => setActiveTab('public')}
-              className={`whitespace-nowrap py-4 px-1 border-b-2 font-bold text-base transition-colors ${
+              className={`whitespace-nowrap py-3 sm:py-4 px-1 border-b-2 font-bold text-sm sm:text-base transition-colors ${
                 activeTab === 'public'
                   ? 'border-[#1f3f2d] text-[#1f3f2d]'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
@@ -124,7 +124,7 @@ const FlashcardList = () => {
               <>
                 <button
                   onClick={() => setActiveTab('learning')}
-                  className={`whitespace-nowrap py-4 px-1 border-b-2 font-bold text-base transition-colors ${
+                  className={`whitespace-nowrap py-3 sm:py-4 px-1 border-b-2 font-bold text-sm sm:text-base transition-colors ${
                     activeTab === 'learning'
                       ? 'border-[#1f3f2d] text-[#1f3f2d]'
                       : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
@@ -134,7 +134,7 @@ const FlashcardList = () => {
                 </button>
                 <button
                   onClick={() => setActiveTab('private')}
-                  className={`whitespace-nowrap py-4 px-1 border-b-2 font-bold text-base transition-colors ${
+                  className={`whitespace-nowrap py-3 sm:py-4 px-1 border-b-2 font-bold text-sm sm:text-base transition-colors ${
                     activeTab === 'private'
                       ? 'border-[#1f3f2d] text-[#1f3f2d]'
                       : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'

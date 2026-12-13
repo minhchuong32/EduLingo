@@ -4,12 +4,12 @@ import { BRAND } from '../../../config/brand';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#fff8f3] pt-16 pb-8 border-t border-orange-50">
+    <footer className="bg-[#fff8f3] pt-10 md:pt-16 pb-24 md:pb-8 border-t border-orange-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 lg:gap-8 mb-10 md:mb-12">
           
           {/* Brand Info */}
-          <div className="md:col-span-12 lg:col-span-4">
+          <div className="col-span-2 md:col-span-12 lg:col-span-4">
             <Link to="/" aria-label={`${BRAND.name} - Trang chủ`} className="inline-flex items-center min-h-[44px] mb-4">
               <Logo variant="full" size="lg" />
             </Link>

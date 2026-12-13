@@ -132,11 +132,11 @@ const CourseMonitor = () => {
   const totalPages = Math.ceil(totalItems / limit);
 
   return (
-    <div className="p-8 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
       {/* Reject Modal */}
       {rejectModal.isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 w-[450px] shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl p-5 sm:p-6 w-full max-w-[450px] shadow-xl">
             <h3 className="text-lg font-bold text-gray-900 mb-2">Từ chối khóa học</h3>
             <p className="text-sm text-gray-500 mb-4">Vui lòng cung cấp lý do từ chối phê duyệt khóa học này.</p>
             <textarea 
@@ -156,9 +156,9 @@ const CourseMonitor = () => {
       )}
 
       {/* Header */}
-      <div className="flex items-end justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900 mb-2">Giám sát Khóa học & Nội dung</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-1 sm:mb-2">Giám sát Khóa học & Nội dung</h1>
           <p className="text-sm text-gray-500">Giám sát, phê duyệt và quản lý các khóa học trên hệ thống.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -169,7 +169,7 @@ const CourseMonitor = () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
         <div className="bg-white rounded-2xl p-5 border border-yellow-200 shadow-sm relative overflow-hidden">
           <div className="absolute top-0 right-0 p-5 opacity-20"><BookOpen size={60} className="text-yellow-600"/></div>
           <div className="flex justify-between items-start mb-4 relative z-10">
@@ -220,13 +220,13 @@ const CourseMonitor = () => {
 
       {/* Main Table Area */}
       <div className="bg-white border border-gray-100 rounded-2xl shadow-sm mb-8">
-        <div className="px-6 py-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex gap-6">
+        <div className="px-4 sm:px-6 py-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-none w-full sm:w-auto">
             {tabs.map(tab => (
               <button 
                 key={tab.value}
                 onClick={() => setActiveTab(tab.value)}
-                className={`font-bold text-sm pb-4 -mb-4 px-1 transition-all ${
+                className={`whitespace-nowrap font-bold text-sm pb-3 sm:pb-4 sm:-mb-4 px-1 transition-all ${
                   activeTab === tab.value 
                     ? 'text-[#045e3f] border-b-2 border-[#045e3f]' 
                     : 'text-gray-500 hover:text-gray-700'
@@ -242,14 +242,14 @@ const CourseMonitor = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             {/* Search Input */}
-            <div className="relative">
+            <div className="relative flex-1 sm:flex-initial">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
               <input 
                 type="text"
                 placeholder="Tìm theo tên khóa học..."
-                className="pl-9 pr-4 py-2 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#045e3f] w-64 bg-gray-50 focus:bg-white transition-all"
+                className="pl-9 pr-4 py-2 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#045e3f] w-full sm:w-64 bg-gray-50 focus:bg-white transition-all"
                 value={searchInput}
                 onChange={e => setSearchInput(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') setSearch(searchInput); }}
@@ -261,7 +261,7 @@ const CourseMonitor = () => {
               <select 
                 value={categoryFilter}
                 onChange={e => setCategoryFilter(e.target.value)}
-                className="appearance-none pl-3 pr-8 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#045e3f] bg-gray-50 focus:bg-white cursor-pointer font-semibold text-gray-700"
+                className="w-full sm:w-auto appearance-none pl-3 pr-8 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#045e3f] bg-gray-50 focus:bg-white cursor-pointer font-semibold text-gray-700"
               >
                 {categories.map(c => (
                   <option key={c.value} value={c.value}>{c.label}</option>
@@ -273,7 +273,7 @@ const CourseMonitor = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[760px] text-left border-collapse">
             <thead>
               <tr className="bg-gray-50/50">
                 <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">ID</th>

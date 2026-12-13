@@ -28,31 +28,31 @@ const CourseSlider = ({ courses, title, icon, subtitle, bgClass = 'bg-white' }) 
   };
 
   return (
-    <section className={`py-16 ${bgClass} border-b border-gray-50 overflow-hidden`}>
+    <section className={`py-10 sm:py-16 ${bgClass} border-b border-gray-50 overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative group/slider">
         
         {/* Header */}
-        <div className="flex justify-between items-end mb-10">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2 flex items-center">
-              <span className="mr-2">{icon}</span> {title}
+        <div className="flex justify-between items-end gap-3 mb-6 sm:mb-10">
+          <div className="min-w-0">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-1 sm:mb-2 flex items-center">
+              <span className="mr-2 shrink-0">{icon}</span> <span className="truncate">{title}</span>
             </h2>
-            <p className="text-gray-500 text-sm md:text-base">{subtitle}</p>
+            <p className="text-gray-500 text-xs sm:text-sm md:text-base">{subtitle}</p>
           </div>
-          <Link to="/courses" className="text-[#2f6345] font-semibold text-sm hover:underline hidden sm:block">Xem tất cả</Link>
+          <Link to="/courses" className="text-[#2f6345] font-semibold text-xs sm:text-sm hover:underline shrink-0">Xem tất cả</Link>
         </div>
 
         {/* Outer relative wrapper to hold floating buttons */}
-        <div className="relative px-2">
+        <div className="relative sm:px-2">
           {/* Scrollable container */}
           <div 
             ref={scrollRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-6 scrollbar-none"
+            className="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 sm:pb-6 scrollbar-none"
           >
             {courses.map(course => (
               <div 
                 key={course._id} 
-                className="snap-start shrink-0 w-[280px] sm:w-[320px] md:w-[280px] lg:w-[calc(25%-18px)]"
+                className="snap-start shrink-0 w-[260px] sm:w-[300px] md:w-[280px] lg:w-[calc(25%-18px)]"
               >
                 <CourseCard course={course} />
               </div>
@@ -134,7 +134,7 @@ const Home = () => {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+      <section className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-48 lg:pb-32 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#f0fdf4] to-white -z-10"></div>
         {/* Background glow effects */}
         <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-green-200/40 rounded-full blur-3xl -z-10 transform translate-x-1/2"></div>
@@ -144,31 +144,31 @@ const Home = () => {
           <div className="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
             
             {/* Left Content */}
-            <div className="lg:col-span-6 text-center lg:text-left mb-16 lg:mb-0">
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-white border border-green-100 shadow-sm mb-6">
-                <span className="text-xl mr-2">✨</span>
-                <span className="text-sm font-semibold text-green-700">Nền tảng học thông minh</span>
+            <div className="lg:col-span-6 text-center lg:text-left mb-10 lg:mb-0">
+              <div className="inline-flex items-center px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white border border-green-100 shadow-sm mb-5 sm:mb-6">
+                <span className="text-base sm:text-xl mr-2">✨</span>
+                <span className="text-xs sm:text-sm font-semibold text-green-700">Nền tảng học thông minh</span>
               </div>
-              <h1 className="text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 text-gray-900 leading-[1.1]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 sm:mb-6 text-gray-900 leading-[1.15]">
                 Học Tiếng Anh <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-[#1f3f2d]">Thông Minh Hơn</span>
               </h1>
-              <p className="text-lg text-gray-600 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-sm sm:text-lg text-gray-600 mb-7 sm:mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 Hơn 500+ khóa học, 10.000+ học viên tin dùng chuẩn quốc tế mọi trình độ ngôn ngữ.
               </p>
               
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-8 sm:mb-12">
                 {isAuthenticated ? (
-                  <Link to="/courses" className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#1f3f2d] text-white text-base font-semibold hover:bg-[#152a1e] transition-all shadow-xl shadow-green-900/20 hover:-translate-y-1">
+                  <Link to="/courses" className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#1f3f2d] text-white text-sm sm:text-base font-semibold hover:bg-[#152a1e] transition-all shadow-xl shadow-green-900/20 hover:-translate-y-1 text-center">
                     Khám phá khóa học ngay →
                   </Link>
                 ) : (
-                  <Link to="/register" className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#1f3f2d] text-white text-base font-semibold hover:bg-[#152a1e] transition-all shadow-xl shadow-green-900/20 hover:-translate-y-1">
+                  <Link to="/register" className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#1f3f2d] text-white text-sm sm:text-base font-semibold hover:bg-[#152a1e] transition-all shadow-xl shadow-green-900/20 hover:-translate-y-1 text-center">
                     Học miễn phí ngay →
                   </Link>
                 )}
-                <button className="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-gray-700 text-base font-semibold hover:bg-gray-50 border border-gray-200 transition-all shadow-sm flex items-center justify-center">
-                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                <button className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-gray-700 text-sm sm:text-base font-semibold hover:bg-gray-50 border border-gray-200 transition-all shadow-sm flex items-center justify-center">
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
                     <svg className="w-4 h-4 text-green-700 ml-1" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"></path></svg>
                   </div>
                   Xem video giới thiệu
@@ -176,42 +176,42 @@ const Home = () => {
               </div>
 
               {/* Stats */}
-              <div className="flex items-center justify-center lg:justify-start gap-8 sm:gap-12 pt-8 border-t border-gray-100">
+              <div className="grid grid-cols-3 gap-4 sm:flex sm:items-center sm:justify-center lg:justify-start sm:gap-12 pt-6 sm:pt-8 border-t border-gray-100">
                 <div>
-                  <div className="flex items-center gap-1">
-                    <svg className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                    <span className="text-xl font-bold text-gray-900">
+                  <div className="flex items-center justify-center lg:justify-start gap-1">
+                    <svg className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <span className="text-lg sm:text-xl font-bold text-gray-900">
                       {homeData.platformStats.avgRating > 0 ? homeData.platformStats.avgRating : '—'}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-500 font-medium">Đánh giá</p>
+                  <p className="text-xs sm:text-sm text-gray-500 font-medium">Đánh giá</p>
                 </div>
                 <div>
-                  <p className="text-xl font-bold text-gray-900">
+                  <p className="text-lg sm:text-xl font-bold text-gray-900">
                     {homeData.platformStats.totalStudents > 0
                       ? `${(homeData.platformStats.totalStudents / 1000).toFixed(1)}K+`
                       : '...'}
                   </p>
-                  <p className="text-sm text-gray-500 font-medium">Học viên</p>
+                  <p className="text-xs sm:text-sm text-gray-500 font-medium">Học viên</p>
                 </div>
                 <div>
-                  <p className="text-xl font-bold text-gray-900">
+                  <p className="text-lg sm:text-xl font-bold text-gray-900">
                     {homeData.platformStats.totalCourses > 0
                       ? `${homeData.platformStats.totalCourses}+`
                       : '...'}
                   </p>
-                  <p className="text-sm text-gray-500 font-medium">Khóa học</p>
+                  <p className="text-xs sm:text-sm text-gray-500 font-medium">Khóa học</p>
                 </div>
               </div>
             </div>
 
             {/* Right Content — Vocabulary Progress Card (dynamic for logged-in users) */}
-            <div className="lg:col-span-6 relative h-[400px] sm:h-[500px]">
-               <div className="absolute inset-0 bg-gradient-to-tr from-green-100 to-white rounded-3xl transform rotate-3 scale-105 -z-10"></div>
-               <div className="absolute inset-0 bg-white rounded-3xl shadow-2xl border border-gray-100 p-6 flex flex-col gap-6 relative overflow-hidden">
+            <div className="lg:col-span-6 relative sm:h-[460px]">
+               <div className="hidden sm:block absolute inset-0 bg-gradient-to-tr from-green-100 to-white rounded-3xl transform rotate-3 scale-105 -z-10"></div>
+               <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl border border-gray-100 p-4 sm:p-6 flex flex-col gap-4 sm:gap-6 relative overflow-hidden sm:h-full justify-center">
                  {/* Card 1 — Vocab Progress */}
-                 <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-5 w-4/5 self-end transform hover:-translate-y-2 transition-transform duration-300">
-                    <div className="flex justify-between items-center mb-4">
+                 <div className="bg-white rounded-2xl shadow-md sm:shadow-lg border border-gray-100 p-4 sm:p-5 w-full sm:w-4/5 sm:self-end transform hover:-translate-y-1 transition-transform duration-300">
+                    <div className="flex justify-between items-center mb-3 sm:mb-4">
                       <h4 className="font-bold text-gray-900 text-sm">Tiến độ Vocabulary</h4>
                       {vocabProgress ? (
                         <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-md">
@@ -232,20 +232,20 @@ const Home = () => {
                       ></div>
                     </div>
                     <p className="text-xs text-gray-500 mt-3 flex items-center">
-                      <svg className="w-4 h-4 mr-1 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                      <svg className="w-4 h-4 mr-1 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                       {vocabProgress
                         ? `Đã thuộc ${vocabProgress.totalMemorized}/${vocabProgress.totalLearned} từ`
                         : 'Đăng nhập để theo dõi tiến độ của bạn'}
                     </p>
                  </div>
 
-                 {/* Card 2 — Featured word (static illustration, không cần mock) */}
-                 <div className="bg-white rounded-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] border border-gray-100 p-6 w-[90%] transform -translate-x-4 hover:-translate-y-2 transition-transform duration-300 relative">
-                    <div className="absolute top-4 right-4 text-4xl font-serif text-gray-100 font-bold opacity-50">Aa</div>
+                 {/* Card 2 — Featured word */}
+                 <div className="bg-white rounded-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.08)] border border-gray-100 p-4 sm:p-6 w-full sm:w-[90%] sm:transform sm:-translate-x-4 hover:-translate-y-1 transition-transform duration-300 relative">
+                    <div className="absolute top-3 right-4 text-3xl sm:text-4xl font-serif text-gray-100 font-bold opacity-50">Aa</div>
                     <span className="text-xs font-bold text-orange-500 tracking-wider uppercase mb-1 block">Flashcard thông minh</span>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-1">Spaced Repetition</h3>
-                    <p className="text-sm text-gray-500 italic mb-4">/speɪst rɪˈpɪtɪʃn/</p>
-                    <p className="text-sm text-gray-700 leading-relaxed font-medium">Phương pháp ôn tập giúp ghi nhớ từ vựng lâu dài theo chu kỳ khoa học.</p>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">Spaced Repetition</h3>
+                    <p className="text-xs sm:text-sm text-gray-500 italic mb-3 sm:mb-4">/speɪst rɪˈpɪtɪʃn/</p>
+                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium">Phương pháp ôn tập giúp ghi nhớ từ vựng lâu dài theo chu kỳ khoa học.</p>
                  </div>
                </div>
             </div>

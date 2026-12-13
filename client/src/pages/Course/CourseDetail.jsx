@@ -783,12 +783,12 @@ const CourseDetail = () => {
         </nav>
 
         {/* Product Grid */}
-        <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden p-6 md:p-8 lg:p-12 mb-16">
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm overflow-hidden p-4 sm:p-6 md:p-8 lg:p-12 mb-10 sm:mb-16">
           <div className="lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16">
 
             {/* Left: Swiper Slider */}
-            <div className="lg:col-span-6 mb-8 lg:mb-0">
-              <div className="relative rounded-2xl overflow-hidden bg-gray-900 h-[300px] sm:h-[400px] md:h-[450px] shadow-lg group">
+            <div className="lg:col-span-6 mb-6 lg:mb-0">
+              <div className="relative rounded-2xl overflow-hidden bg-gray-900 h-[220px] sm:h-[380px] md:h-[450px] shadow-lg group">
                 <img
                   src={images[activeImageIndex]}
                   alt={`Slide ${activeImageIndex + 1}`}
@@ -800,17 +800,17 @@ const CourseDetail = () => {
                   <>
                     <button
                       onClick={handlePrevImage}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-gray-800 flex items-center justify-center shadow-lg transition-all transform hover:scale-105 active:scale-95 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-gray-800 flex items-center justify-center shadow-lg transition-all transform hover:scale-105 active:scale-95 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
                     >
-                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
                       </svg>
                     </button>
                     <button
                       onClick={handleNextImage}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-gray-800 flex items-center justify-center shadow-lg transition-all transform hover:scale-105 active:scale-95 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-gray-800 flex items-center justify-center shadow-lg transition-all transform hover:scale-105 active:scale-95 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
                     >
-                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
                       </svg>
                     </button>
@@ -868,7 +868,7 @@ const CourseDetail = () => {
                 </div>
 
                 {/* Title */}
-                <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight mb-4">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight mb-4">
                   {course.title}
                 </h1>
 
@@ -899,8 +899,8 @@ const CourseDetail = () => {
                 </div>
 
                 {/* Seats indicator */}
-                <div className="py-6 border-b border-gray-100">
-                  <div className="flex justify-between items-center mb-2">
+                <div className="py-5 sm:py-6 border-b border-gray-100">
+                  <div className="flex flex-wrap justify-between items-center gap-1 mb-2">
                     <div className="flex items-center gap-2">
                       <span className={`w-2.5 h-2.5 rounded-full ${seatsLeft <= 5 ? 'bg-red-500 animate-pulse' : 'bg-orange-500'}`} />
                       <span className="text-sm font-bold text-gray-800">
@@ -959,8 +959,8 @@ const CourseDetail = () => {
                     </div>
                   </div>
 
-                  <div className="flex-1 min-w-[200px] flex flex-col gap-2 pt-6 sm:pt-0">
-                    <span className="text-xs text-right text-gray-400">Đăng ký lớp học theo nhóm nhận nhiều ưu đãi</span>
+                  <div className="flex-1 w-full sm:w-auto sm:min-w-[200px] flex flex-col gap-2 pt-2 sm:pt-0">
+                    <span className="text-xs text-left sm:text-right text-gray-400">Đăng ký lớp học theo nhóm nhận nhiều ưu đãi</span>
                     <div className="flex gap-3">
                       <Link
                         to={`/checkout/${course._id}`}
@@ -987,8 +987,8 @@ const CourseDetail = () => {
         </div>
 
         {/* Tabbed Info Section */}
-        <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden mb-16 p-6 md:p-8 lg:p-12">
-          <div className="border-b border-gray-100 flex space-x-6 mb-8 overflow-x-auto pb-1">
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm overflow-hidden mb-10 sm:mb-16 p-4 sm:p-6 md:p-8 lg:p-12">
+          <div className="border-b border-gray-100 flex space-x-5 sm:space-x-6 mb-6 sm:mb-8 overflow-x-auto scrollbar-none pb-1">
             <button
               onClick={() => setActiveTabMarket('description')}
               className={`pb-4 text-base font-bold transition-all relative whitespace-nowrap cursor-pointer ${activeTabMarket === 'description' ? 'text-[#1f3f2d]' : 'text-gray-400 hover:text-gray-600'
@@ -1097,8 +1097,8 @@ const CourseDetail = () => {
             )}
 
             {activeTabMarket === 'teacher' && (
-              <div className="flex items-center gap-6">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-green-50 to-[#1f3f2d] p-0.5 shadow-md">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-green-50 to-[#1f3f2d] p-0.5 shadow-md shrink-0">
                   <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-3xl font-bold text-[#1f3f2d]">
                     {course.teacherId?.username?.substring(0, 2).toUpperCase() || "GV"}
                   </div>

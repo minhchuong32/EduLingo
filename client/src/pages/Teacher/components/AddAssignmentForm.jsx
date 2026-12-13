@@ -94,18 +94,18 @@ const AddAssignmentForm = ({ courseId, sections = [], initialData, onCancel, onS
       </div>
 
       {/* Sub Tabs */}
-      <div className="flex gap-2 mb-8 bg-white p-1.5 rounded-xl border border-gray-200 w-fit mx-auto">
+      <div className="grid grid-cols-2 sm:flex gap-2 mb-6 sm:mb-8 bg-white p-1.5 rounded-xl border border-gray-200 w-full sm:w-fit mx-auto">
         <button 
           type="button"
           onClick={() => setActiveTab('quiz')}
-          className={`px-12 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'quiz' ? 'bg-[#e8f5ec] text-[#1f3f2d]' : 'text-gray-500 hover:text-gray-700'}`}
+          className={`px-4 sm:px-12 py-2.5 sm:py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors ${activeTab === 'quiz' ? 'bg-[#e8f5ec] text-[#1f3f2d]' : 'text-gray-500 hover:text-gray-700'}`}
         >
           <List size={16}/> Trắc nghiệm
         </button>
         <button 
           type="button"
           onClick={() => setActiveTab('essay')}
-          className={`px-12 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors ${activeTab === 'essay' ? 'bg-[#e8f5ec] text-[#1f3f2d]' : 'text-gray-500 hover:text-gray-700'}`}
+          className={`px-4 sm:px-12 py-2.5 sm:py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors ${activeTab === 'essay' ? 'bg-[#e8f5ec] text-[#1f3f2d]' : 'text-gray-500 hover:text-gray-700'}`}
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> 
           Tự luận

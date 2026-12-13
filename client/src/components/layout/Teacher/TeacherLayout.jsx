@@ -41,7 +41,7 @@ const TeacherLayout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7f5] font-sans text-gray-900 flex flex-col">
+    <div className="min-h-screen bg-[#f5f7f5] font-sans text-gray-900 flex flex-col overflow-x-hidden">
       <TeacherHeader user={user} handleLogout={handleLogout} />
 
       {/* Main Content */}

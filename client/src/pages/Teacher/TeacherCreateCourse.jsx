@@ -704,7 +704,7 @@ const TeacherCreateCourse = () => {
               <h4 className="font-bold text-sm">Xem trước thẻ khóa học</h4>
             </div>
             <div className="p-6 bg-gray-50 flex justify-center">
-               <div className="w-64 bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+               <div className="w-full max-w-[260px] bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
                  <div className="h-32 bg-gray-200 relative">
                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Preview" className="w-full h-full object-cover"/>
                    <span className="absolute top-2 left-2 bg-[#10B981] text-white text-[10px] font-bold px-2 py-0.5 rounded">BUSINESS</span>

@@ -215,7 +215,7 @@ const UserManagement = () => {
   ];
 
   return (
-    <div className="p-8 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
       {/* Detail Modal */}
       {detailUserId && (
         <UserDetailModal
@@ -226,13 +226,13 @@ const UserManagement = () => {
       )}
 
       {/* ── Header ── */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-extrabold text-gray-900 mb-1">Quản lý người dùng</h1>
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-1">Quản lý người dùng</h1>
         <p className="text-sm text-gray-500">Quản lý, xác minh và giám sát tất cả người tham gia nền tảng.</p>
       </div>
 
       {/* ── Stats Cards ── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
         {/* Total users */}
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm relative overflow-hidden">
           <div className="absolute -top-4 -right-4 w-20 h-20 bg-emerald-50 rounded-full opacity-60" />

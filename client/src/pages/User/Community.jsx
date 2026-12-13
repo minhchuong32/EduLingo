@@ -425,41 +425,41 @@ const Community = () => {
             
             {/* Post Composer Card */}
             {isLoggedIn && (
-              <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-6">
+              <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm p-4 sm:p-6">
                 <form onSubmit={handlePostSubmit}>
-                  <div className="flex gap-4">
+                  <div className="flex gap-3 sm:gap-4">
                     {/* User avatar */}
                     <img 
                       src={displayAvatar} 
                       alt={displayName} 
-                      className="w-10 h-10 rounded-full border border-gray-100 object-cover shrink-0"
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-100 object-cover shrink-0"
                     />
                     
                     {/* Text Input area */}
-                    <div className="flex-grow space-y-3">
+                    <div className="flex-grow min-w-0 space-y-3">
                       <input
                         type="text"
                         value={composerTitle}
                         onChange={(e) => setComposerTitle(e.target.value)}
                         placeholder="Tiêu đề bài viết..."
-                        className="w-full bg-[#f4f9f6]/80 text-sm font-bold text-gray-800 placeholder-gray-400 px-4 py-2.5 rounded-xl border-0 focus:ring-2 focus:ring-[#064E3B]/20 outline-none"
+                        className="w-full bg-[#f4f9f6]/80 text-sm font-bold text-gray-800 placeholder-gray-400 px-3.5 sm:px-4 py-2.5 rounded-xl border-0 focus:ring-2 focus:ring-[#064E3B]/20 outline-none"
                       />
                       <textarea 
                         value={composerText}
                         onChange={(e) => setComposerText(e.target.value)}
                         placeholder="Bạn muốn chia sẻ điều gì hôm nay?"
                         rows="3"
-                        className="w-full bg-[#f4f9f6]/80 text-sm text-gray-800 placeholder-gray-400 p-4 rounded-2xl border-0 focus:ring-2 focus:ring-[#064E3B]/20 outline-none resize-none"
+                        className="w-full bg-[#f4f9f6]/80 text-sm text-gray-800 placeholder-gray-400 p-3.5 sm:p-4 rounded-2xl border-0 focus:ring-2 focus:ring-[#064E3B]/20 outline-none resize-none"
                       ></textarea>
                     </div>
                   </div>
 
                   {/* Composer footer tools */}
-                  <div className="flex items-center justify-between border-t border-gray-50 mt-4 pt-4">
-                    <div className="flex gap-2 sm:gap-4 text-xs font-semibold text-gray-500">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-gray-50 mt-4 pt-4">
+                    <div className="flex flex-wrap gap-1 sm:gap-3 text-xs font-semibold text-gray-500">
                       <button 
                         type="button" 
-                        className="flex items-center gap-1.5 px-3 py-2 hover:bg-gray-50 rounded-xl transition-all cursor-pointer"
+                        className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 hover:bg-gray-50 rounded-xl transition-all cursor-pointer"
                       >
                         <ImageIcon size={16} className="text-emerald-500" />
                         <span>Ảnh</span>
@@ -467,7 +467,7 @@ const Community = () => {
                       
                       <button 
                         type="button" 
-                        className="flex items-center gap-1.5 px-3 py-2 hover:bg-gray-50 rounded-xl transition-all cursor-pointer"
+                        className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 hover:bg-gray-50 rounded-xl transition-all cursor-pointer"
                       >
                         <TagIcon size={16} className="text-blue-500" />
                         <span>Gắn thẻ</span>
@@ -475,18 +475,18 @@ const Community = () => {
                       
                       <button 
                         type="button" 
-                        className="flex items-center gap-1.5 px-3 py-2 hover:bg-gray-50 rounded-xl transition-all cursor-pointer"
+                        className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 hover:bg-gray-50 rounded-xl transition-all cursor-pointer"
                       >
                         <Smile size={16} className="text-amber-500" />
                         <span>Cảm xúc</span>
                       </button>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-end gap-2">
                       <select
                         value={composerCategory}
                         onChange={(e) => setComposerCategory(e.target.value)}
-                        className="bg-[#f4f9f6] text-xs font-semibold text-[#064E3B] border border-emerald-100 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-[#064E3B]/20 cursor-pointer"
+                        className="flex-1 sm:flex-initial bg-[#f4f9f6] text-xs font-semibold text-[#064E3B] border border-emerald-100 rounded-xl px-3 py-2.5 sm:py-2 outline-none focus:ring-2 focus:ring-[#064E3B]/20 cursor-pointer"
                       >
                         <option value="Discussion">Discussion</option>
                         <option value="Question">Question</option>
@@ -497,7 +497,7 @@ const Community = () => {
                       <button 
                         type="submit" 
                         disabled={!composerTitle.trim() || !composerText.trim()}
-                        className="px-6 py-2.5 bg-[#064E3B] hover:bg-[#043427] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer"
+                        className="px-5 sm:px-6 py-2.5 bg-[#064E3B] hover:bg-[#043427] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-sm transition-all cursor-pointer shrink-0"
                       >
                         Đăng bài
                       </button>
@@ -524,7 +524,7 @@ const Community = () => {
                   <div
                     key={post.id}
                     ref={(node) => { postRefs.current[String(post.id)] = node; }}
-                    className={`bg-white rounded-3xl border border-gray-100 shadow-sm p-6 space-y-4 hover:shadow-md transition-all ${
+                    className={`bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm p-4 sm:p-6 space-y-4 hover:shadow-md transition-all ${
                       highlightedPostId === String(post.id) ? 'ring-2 ring-emerald-400 border-emerald-200 shadow-lg' : ''
                     }`}
                   >

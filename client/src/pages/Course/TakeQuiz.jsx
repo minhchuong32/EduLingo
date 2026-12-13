@@ -188,11 +188,11 @@ const TakeQuiz = () => {
   const isEssay = desc?.subType === 'essay';
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20 pb-12 font-sans text-gray-900">
-      <div className="max-w-4xl mx-auto px-6">
+    <div className="min-h-screen bg-gray-50 pt-20 pb-20 md:pb-12 font-sans text-gray-900">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-6 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 mb-5 sm:mb-6 gap-3 sm:gap-4">
           <div className="flex items-center gap-4">
             <Link to={`/courses/${courseId}`} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
               <ChevronLeft size={24} className="text-gray-500" />
@@ -213,7 +213,7 @@ const TakeQuiz = () => {
 
         {/* Result Card */}
         {result && (
-          <div className={`p-8 rounded-2xl mb-8 border ${result.isGraded === false ? 'bg-blue-50 border-blue-200' : result.passed ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'} text-center animate-fadeIn`}>
+          <div className={`p-5 sm:p-8 rounded-2xl mb-6 sm:mb-8 border ${result.isGraded === false ? 'bg-blue-50 border-blue-200' : result.passed ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'} text-center animate-fadeIn`}>
             {viewingPastAttempt && (
               <div className="inline-block px-4 py-2 bg-amber-100 text-amber-800 text-sm font-bold rounded-lg mb-6 border border-amber-200">
                 ⚠️ Bạn đã hết số lần làm lại ({desc.settings?.maxRetries}). Đây là kết quả lần làm bài gần nhất của bạn.

@@ -4,7 +4,7 @@ import { BRAND } from "../../../config/brand";
 const TeacherFooter = () => {
   return (
     <footer className="bg-[#1a2e21] text-white mt-12">
-      <div className="max-w-7xl mx-auto px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-sm">
         <div>
           <div className="mb-4">
             <Logo variant="full" size="sm" tone="light" />

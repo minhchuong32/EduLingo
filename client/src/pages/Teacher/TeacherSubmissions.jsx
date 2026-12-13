@@ -61,13 +61,13 @@ const TeacherSubmissions = () => {
 
   return (
     <div className="min-h-screen bg-[#f5f7f5] pb-20">
-      <div className="bg-gradient-to-r from-[#e8f5ec] to-[#d1ead9] border-b border-green-100 px-6 py-8">
+      <div className="bg-gradient-to-r from-[#e8f5ec] to-[#d1ead9] border-b border-green-100 px-4 sm:px-6 py-6 sm:py-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-3 text-[#1a2e21] mb-2 cursor-pointer hover:underline w-fit" onClick={() => navigate('/teacher/dashboard')}>
             <ArrowLeft size={20} />
             <span className="font-bold">Quay lại Dashboard</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-[#1a2e21] mt-4">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1a2e21] mt-3 sm:mt-4">
             Bài tập chờ chấm
           </h1>
           <p className="text-sm text-green-700 mt-2 font-semibold">
@@ -79,8 +79,8 @@ const TeacherSubmissions = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           
-          <div className="p-6 border-b border-gray-100 flex flex-wrap gap-4 justify-between items-center bg-gray-50/50">
-            <div className="relative flex-1 min-w-[300px]">
+          <div className="p-4 sm:p-6 border-b border-gray-100 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-between items-stretch sm:items-center bg-gray-50/50">
+            <div className="relative flex-1 min-w-0 sm:min-w-[240px]">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
               <input 
                 type="text" 
@@ -107,7 +107,7 @@ const TeacherSubmissions = () => {
                 <p className="text-lg text-gray-500">Tuyệt vời! Không có bài tập nào chờ chấm.</p>
               </div>
             ) : (
-              <table className="w-full text-sm">
+              <table className="w-full min-w-[640px] text-sm">
                 <thead>
                   <tr className="bg-gray-50 text-left border-b border-gray-100">
                     <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-gray-500">Học viên</th>

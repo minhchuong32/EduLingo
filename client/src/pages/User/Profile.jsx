@@ -259,7 +259,7 @@ const Profile = () => {
 
           {/* Edit Form */}
           <main className="lg:col-span-8">
-            <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-8">
+            <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm p-5 sm:p-8">
 
               <h2 className="text-xl font-bold text-gray-900 mb-6">Thông tin cơ bản</h2>
 

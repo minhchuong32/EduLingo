@@ -165,14 +165,14 @@ const FlashcardDetail = () => {
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-24 pb-12">
+    <div className="min-h-screen bg-gray-50 pt-20 md:pt-24 pb-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header & Navigation */}
-        <div className="mb-6 flex items-center justify-between">
+        <div className="mb-5 sm:mb-6 flex flex-wrap items-center justify-between gap-2">
           <button 
             onClick={() => navigate('/flashcards')}
-            className="flex items-center text-gray-500 hover:text-[#1f3f2d] font-semibold transition-colors gap-2"
+            className="flex items-center text-gray-500 hover:text-[#1f3f2d] font-semibold transition-colors gap-2 min-h-[40px]"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -180,39 +180,39 @@ const FlashcardDetail = () => {
             Quay lại
           </button>
           {setInfo.createdBy && (
-            <div className="text-sm text-gray-500">
+            <div className="text-xs sm:text-sm text-gray-500 truncate max-w-[200px] sm:max-w-none">
               Tạo bởi: <span className="font-bold text-gray-800">{setInfo.createdBy.username || setInfo.createdBy.email}</span>
             </div>
           )}
         </div>
 
         {/* Set Info Header */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-8">
-          <div className="flex flex-col md:flex-row gap-6 items-center md:items-start">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-8 mb-6 sm:mb-8">
+          <div className="flex flex-col md:flex-row gap-5 sm:gap-6 items-center md:items-start">
             {setInfo.thumbnailUrl ? (
               <img 
                 src={setInfo.thumbnailUrl} 
                 alt={setInfo.title} 
-                className="w-32 h-32 object-cover rounded-xl shadow-md border border-gray-50"
+                className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-xl shadow-md border border-gray-50 shrink-0"
               />
             ) : (
-              <div className="w-32 h-32 bg-[#1f3f2d]/10 rounded-xl flex items-center justify-center shadow-inner border border-[#1f3f2d]/20">
-                <svg className="w-12 h-12 text-[#1f3f2d]/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="w-24 h-24 sm:w-32 sm:h-32 bg-[#1f3f2d]/10 rounded-xl flex items-center justify-center shadow-inner border border-[#1f3f2d]/20 shrink-0">
+                <svg className="w-10 h-10 sm:w-12 sm:h-12 text-[#1f3f2d]/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
             )}
-            <div className="flex-1 text-center md:text-left">
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-2">
-                <h1 className="text-3xl font-extrabold text-gray-900">{setInfo.title}</h1>
+            <div className="flex-1 text-center md:text-left min-w-0">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 mb-2">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 break-words">{setInfo.title}</h1>
                 <span className={`px-3 py-1 rounded-full text-xs font-bold border ${setInfo.isPublic ? 'bg-green-50 text-[#1f3f2d] border-green-200' : 'bg-amber-50 text-amber-600 border-amber-200'}`}>
                   {setInfo.isPublic ? 'Công khai' : 'Riêng tư'}
                 </span>
               </div>
-              <p className="text-gray-600 mb-6">{setInfo.description || "Chưa có mô tả cho bộ thẻ này."}</p>
+              <p className="text-sm sm:text-base text-gray-600 mb-5 sm:mb-6">{setInfo.description || "Chưa có mô tả cho bộ thẻ này."}</p>
               
               <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                <Link to={`/flashcards/${id}/study`} className="px-6 py-3 bg-[#1f3f2d] text-white rounded-xl font-bold hover:bg-[#152a1e] transition-all shadow-lg shadow-green-900/20 flex items-center gap-2">
+                <Link to={`/flashcards/${id}/study`} className="w-full sm:w-auto justify-center px-6 py-3 bg-[#1f3f2d] text-white rounded-xl font-bold hover:bg-[#152a1e] transition-all shadow-lg shadow-green-900/20 flex items-center gap-2">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -225,31 +225,31 @@ const FlashcardDetail = () => {
         </div>
 
         {/* Stats Bar */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8 flex flex-wrap divide-x divide-gray-100">
-          <div className="flex-1 text-center px-4 py-2">
-            <div className="text-3xl font-black text-gray-900">{stats.totalWords}</div>
-            <div className="text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">Tổng số từ</div>
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6 mb-6 sm:mb-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x divide-gray-100">
+          <div className="text-center px-2 sm:px-4 py-1 sm:py-2">
+            <div className="text-2xl sm:text-3xl font-black text-gray-900">{stats.totalWords}</div>
+            <div className="text-xs sm:text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">Tổng số từ</div>
           </div>
-          <div className="flex-1 text-center px-4 py-2">
-            <div className="text-3xl font-black text-[#1f3f2d]">{stats.learned}</div>
-            <div className="text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">Đã học</div>
+          <div className="text-center px-2 sm:px-4 py-1 sm:py-2">
+            <div className="text-2xl sm:text-3xl font-black text-[#1f3f2d]">{stats.learned}</div>
+            <div className="text-xs sm:text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">Đã học</div>
           </div>
-          <div className="flex-1 text-center px-4 py-2">
-            <div className="text-3xl font-black text-blue-600">{stats.memorized}</div>
-            <div className="text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">Đã nhớ</div>
+          <div className="text-center px-2 sm:px-4 py-1 sm:py-2">
+            <div className="text-2xl sm:text-3xl font-black text-blue-600">{stats.memorized}</div>
+            <div className="text-xs sm:text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">Đã nhớ</div>
           </div>
-          <div className="flex-1 text-center px-4 py-2">
-            <div className="text-3xl font-black text-red-500">{stats.reviewing}</div>
-            <div className="text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">Cần ôn tập</div>
+          <div className="text-center px-2 sm:px-4 py-1 sm:py-2">
+            <div className="text-2xl sm:text-3xl font-black text-red-500">{stats.reviewing}</div>
+            <div className="text-xs sm:text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">Cần ôn tập</div>
           </div>
         </div>
 
         {/* Cards List */}
         <div>
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-extrabold text-gray-900 flex items-center gap-2">
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <h2 className="text-lg sm:text-xl font-extrabold text-gray-900 flex items-center gap-2">
               Danh sách từ vựng
-              <span className="bg-gray-200 text-gray-700 py-0.5 px-2.5 rounded-full text-sm font-bold">{cards.length}</span>
+              <span className="bg-gray-200 text-gray-700 py-0.5 px-2.5 rounded-full text-xs sm:text-sm font-bold">{cards.length}</span>
             </h2>
             {localStorage.getItem('isLoggedIn') === 'true' && (
               <button 

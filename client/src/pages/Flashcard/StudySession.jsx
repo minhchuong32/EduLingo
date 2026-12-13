@@ -231,8 +231,8 @@ const StudySession = () => {
 
   if (queue.length === 0 || isFinished) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col pt-20">
-        <div className="bg-white border-b border-gray-100 p-4 sticky top-20 z-10 flex justify-end">
+      <div className="min-h-screen bg-gray-50 flex flex-col pt-16 md:pt-20">
+        <div className="bg-white border-b border-gray-100 p-3 sm:p-4 sticky top-16 md:top-20 z-10 flex justify-end">
           <button onClick={() => navigate(`/flashcards/${id}`)} className="flex items-center gap-2 text-gray-500 hover:text-red-600 font-bold px-4 py-2 rounded-lg hover:bg-red-50 transition-colors shadow-sm border border-gray-200">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -253,10 +253,10 @@ const StudySession = () => {
   const currentCard = queue[currentIndex];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col pt-20">
+    <div className="min-h-screen bg-gray-50 flex flex-col pt-16 md:pt-20 pb-20 md:pb-6">
       {/* Offline Banner */}
       {!isOnline && (
-        <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-800 font-medium flex items-center justify-center gap-2 animate-pulse">
+        <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs sm:text-sm text-amber-800 font-medium flex items-center justify-center gap-2 animate-pulse">
           <svg className="w-4 h-4 text-amber-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
@@ -264,9 +264,12 @@ const StudySession = () => {
         </div>
       )}
       {/* Header Process Bar */}
-      <div className="bg-white border-b border-gray-100 p-4 sticky top-20 z-10 flex justify-end">
-        <button onClick={handleExit} className="flex items-center gap-2 text-gray-500 hover:text-red-600 font-bold px-4 py-2 rounded-lg hover:bg-red-50 transition-colors shadow-sm border border-gray-200" title="Thoát phiên học">
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div className="bg-white border-b border-gray-100 p-3 sm:p-4 sticky top-16 md:top-20 z-10 flex justify-between items-center">
+        <span className="text-xs sm:text-sm font-bold text-gray-500">
+          Thẻ {currentIndex + 1} / {queue.length}
+        </span>
+        <button onClick={handleExit} className="flex items-center gap-1.5 sm:gap-2 text-gray-500 hover:text-red-600 font-bold px-3 sm:px-4 py-2 rounded-lg hover:bg-red-50 transition-colors shadow-sm border border-gray-200 text-sm" title="Thoát phiên học">
+          <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
           <span>Thoát</span>
@@ -279,34 +282,34 @@ const StudySession = () => {
           // --- FLASHCARD MODE ---
           <div className="w-full max-w-2xl flex flex-col items-center">
             <div className="mb-4 text-center">
-              <span className="inline-block px-3 py-1 bg-blue-100 text-blue-700 font-bold text-xs rounded-full uppercase tracking-wider mb-2">Học từ mới</span>
-              <p className="text-gray-500 font-medium">Lật thẻ để xem nghĩa của từ</p>
+              <span className="inline-block px-3 py-1 bg-blue-100 text-blue-700 font-bold text-xs rounded-full uppercase tracking-wider mb-1.5">Học từ mới</span>
+              <p className="text-sm text-gray-500 font-medium">Chạm vào thẻ để xem nghĩa của từ</p>
             </div>
             
             <div 
-              className="w-full aspect-[4/3] sm:aspect-video perspective-1000 cursor-pointer"
+              className="w-full min-h-[260px] aspect-[4/3] sm:aspect-video perspective-1000 cursor-pointer"
               onClick={() => setIsFlipped(!isFlipped)}
             >
               <div className={`w-full h-full relative preserve-3d transition-transform duration-500 ease-in-out ${isFlipped ? 'rotate-x-180' : ''}`}>
                 {/* Front */}
-                <div className="absolute w-full h-full bg-white rounded-3xl shadow-xl border border-gray-100 flex flex-col items-center justify-center p-8 backface-hidden">
+                <div className="absolute w-full h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100 flex flex-col items-center justify-center p-5 sm:p-8 backface-hidden">
                   {currentCard.partOfSpeech && (
-                    <span className="text-sm font-bold text-blue-600 mb-4">{currentCard.partOfSpeech}</span>
+                    <span className="text-xs sm:text-sm font-bold text-blue-600 mb-3 sm:mb-4">{currentCard.partOfSpeech}</span>
                   )}
-                  <h2 className="text-4xl sm:text-5xl font-black text-gray-900 text-center">{currentCard.term}</h2>
+                  <h2 className="text-3xl sm:text-5xl font-black text-gray-900 text-center break-words max-w-full">{currentCard.term}</h2>
                   {currentCard.pronunciation && (
-                    <p className="text-lg text-gray-400 font-mono mt-4">{currentCard.pronunciation}</p>
+                    <p className="text-base sm:text-lg text-gray-400 font-mono mt-3 sm:mt-4">{currentCard.pronunciation}</p>
                   )}
                 </div>
                 
                 {/* Back */}
-                <div className="absolute w-full h-full bg-white rounded-3xl shadow-xl border border-green-100 flex flex-col items-center justify-center p-8 backface-hidden rotate-x-180">
-                  <h2 className="text-3xl sm:text-4xl font-bold text-[#1f3f2d] text-center mb-6">{currentCard.definitionVi}</h2>
+                <div className="absolute w-full h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-green-100 flex flex-col items-center justify-center p-5 sm:p-8 backface-hidden rotate-x-180 overflow-y-auto">
+                  <h2 className="text-2xl sm:text-4xl font-bold text-[#1f3f2d] text-center mb-4 sm:mb-6 break-words max-w-full">{currentCard.definitionVi}</h2>
                   {currentCard.exampleSentence && (
-                    <div className="text-center px-4 py-3 bg-gray-50 rounded-xl">
-                      <p className="text-gray-700 italic">"{currentCard.exampleSentence}"</p>
+                    <div className="text-center px-3 sm:px-4 py-2.5 sm:py-3 bg-gray-50 rounded-xl w-full">
+                      <p className="text-sm sm:text-base text-gray-700 italic">"{currentCard.exampleSentence}"</p>
                       {currentCard.exampleSentenceVi && (
-                        <p className="text-sm text-gray-500 mt-2">{currentCard.exampleSentenceVi}</p>
+                        <p className="text-xs sm:text-sm text-gray-500 mt-1.5 sm:mt-2">{currentCard.exampleSentenceVi}</p>
                       )}
                     </div>
                   )}
@@ -316,19 +319,19 @@ const StudySession = () => {
 
             {/* Answer Buttons */}
             {isFlipped && (
-              <div className="w-full mt-8 animate-fade-in-up">
+              <div className="w-full mt-6 sm:mt-8 animate-fade-in-up">
 
-                <div className="grid grid-cols-4 gap-3 w-full">
-                  <button onClick={() => handleFlashcardAnswer('again')} className="flex flex-col items-center p-3 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 transition-colors border border-red-100"> 
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full">
+                  <button onClick={() => handleFlashcardAnswer('again')} className="flex flex-col items-center justify-center min-h-[48px] p-3 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 transition-colors border border-red-100"> 
                     <span className="font-bold text-sm">Again</span>
                   </button>
-                  <button onClick={() => handleFlashcardAnswer('hard')} className="flex flex-col items-center p-3 rounded-xl bg-orange-50 text-orange-600 hover:bg-orange-100 transition-colors border border-orange-100">
+                  <button onClick={() => handleFlashcardAnswer('hard')} className="flex flex-col items-center justify-center min-h-[48px] p-3 rounded-xl bg-orange-50 text-orange-600 hover:bg-orange-100 transition-colors border border-orange-100">
                     <span className="font-bold text-sm">Hard</span>
                   </button>
-                  <button onClick={() => handleFlashcardAnswer('good')} className="flex flex-col items-center p-3 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors border border-blue-100">
+                  <button onClick={() => handleFlashcardAnswer('good')} className="flex flex-col items-center justify-center min-h-[48px] p-3 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors border border-blue-100">
                     <span className="font-bold text-sm">Good</span>
                   </button>
-                  <button onClick={() => handleFlashcardAnswer('easy')} className="flex flex-col items-center p-3 rounded-xl bg-green-50 text-green-600 hover:bg-green-100 transition-colors border border-green-100">
+                  <button onClick={() => handleFlashcardAnswer('easy')} className="flex flex-col items-center justify-center min-h-[48px] p-3 rounded-xl bg-green-50 text-green-600 hover:bg-green-100 transition-colors border border-green-100">
                     <span className="font-bold text-sm">Easy</span>
                   </button>
                 </div>
@@ -338,16 +341,16 @@ const StudySession = () => {
         ) : (
           // --- QUIZ MODE ---
           <div className="w-full max-w-2xl flex flex-col">
-            <div className="mb-6 text-center">
-              <span className="inline-block px-3 py-1 bg-purple-100 text-purple-700 font-bold text-xs rounded-full uppercase tracking-wider mb-2">Ôn tập</span>
-              <p className="text-gray-500 font-medium">Chọn nghĩa đúng cho từ sau</p>
+            <div className="mb-4 sm:mb-6 text-center">
+              <span className="inline-block px-3 py-1 bg-purple-100 text-purple-700 font-bold text-xs rounded-full uppercase tracking-wider mb-1.5">Ôn tập</span>
+              <p className="text-sm text-gray-500 font-medium">Chọn nghĩa đúng cho từ sau</p>
             </div>
             
-            <div className="bg-white w-full rounded-3xl shadow-sm border border-gray-100 p-8 mb-8 text-center">
-              <h2 className="text-4xl font-black text-gray-900">{currentCard.term}</h2>
+            <div className="bg-white w-full rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100 p-5 sm:p-8 mb-5 sm:mb-8 text-center">
+              <h2 className="text-2xl sm:text-4xl font-black text-gray-900 break-words">{currentCard.term}</h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:gap-3">
               {quizOptions.map((opt) => {
                 let btnClass = "bg-white border-2 border-gray-100 text-gray-700 hover:border-[#1f3f2d] hover:bg-green-50";
                 let icon = null;
@@ -355,10 +358,10 @@ const StudySession = () => {
                 if (isAnswered) {
                   if (opt.isCorrect) {
                     btnClass = "bg-green-100 border-2 border-green-500 text-green-800";
-                    icon = <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>;
+                    icon = <svg className="w-6 h-6 text-green-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>;
                   } else if (selectedOption && selectedOption.id === opt.id) {
                     btnClass = "bg-red-50 border-2 border-red-400 text-red-700";
-                    icon = <svg className="w-6 h-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>;
+                    icon = <svg className="w-6 h-6 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>;
                   } else {
                     btnClass = "bg-gray-50 border-2 border-gray-100 text-gray-400 opacity-50";
                   }
@@ -369,9 +372,9 @@ const StudySession = () => {
                     key={opt.id}
                     disabled={isAnswered}
                     onClick={() => handleQuizAnswer(opt)}
-                    className={`w-full text-left p-5 rounded-2xl font-bold text-lg transition-all flex items-center justify-between ${btnClass}`}
+                    className={`w-full text-left p-4 sm:p-5 rounded-2xl font-bold text-base sm:text-lg transition-all flex items-center justify-between gap-3 ${btnClass}`}
                   >
-                    <span>{opt.text}</span>
+                    <span className="break-words">{opt.text}</span>
                     {icon && <span>{icon}</span>}
                   </button>
                 );

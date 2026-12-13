@@ -126,7 +126,7 @@ const NotificationDropdown = ({ notifications, unreadCount, markAllRead, markRea
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden transition-all duration-200">
+        <div className="fixed sm:absolute inset-x-3 sm:inset-x-auto sm:right-0 top-16 sm:top-auto sm:mt-3 w-auto sm:w-96 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden transition-all duration-200">
           <div className="px-4 py-3 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
             <span className="font-bold text-gray-800 text-sm">Thông báo</span>
             {unreadCount > 0 && (

@@ -124,27 +124,27 @@ const TeacherDashboard = () => {
   return (
     <div className="min-h-screen bg-[#f5f7f5]">
       {/* Page Header Banner */}
-      <div className="bg-gradient-to-r from-[#e8f5ec] to-[#d1ead9] border-b border-green-100 px-6 py-6">
-        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div className="bg-gradient-to-r from-[#e8f5ec] to-[#d1ead9] border-b border-green-100 px-4 sm:px-6 py-5 sm:py-6">
+        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3 sm:gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#1a2e21]">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#1a2e21]">
               {getHourGreeting()}, {teacherProfile?.profile?.fullName || teacherProfile?.username || 'Giảng viên'}! 👋
             </h1>
-            <p className="text-sm text-green-700 mt-1">Dưới đây là tóm tắt hoạt động của bạn hôm nay.</p>
+            <p className="text-xs sm:text-sm text-green-700 mt-1">Dưới đây là tóm tắt hoạt động của bạn hôm nay.</p>
           </div>
           <Link
-            to="/teacher/courses"
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#1f3f2d] hover:bg-[#152a1e] text-white font-bold rounded-xl shadow-lg transition-all text-sm"
+            to="/teacher/courses/create"
+            className="w-full sm:w-auto justify-center flex items-center gap-2 px-5 py-2.5 bg-[#1f3f2d] hover:bg-[#152a1e] text-white font-bold rounded-xl shadow-lg transition-all text-sm"
           >
             <Plus size={16} /> Tạo khóa học mới
           </Link>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
         {/* Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-5 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 mb-6 sm:mb-8">
           <StatCard
             icon={TrendingUp}
             label="Doanh thu tháng"

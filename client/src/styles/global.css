@@ -8,6 +8,16 @@
   --color-brand-900: #14532D;
 }
 
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
