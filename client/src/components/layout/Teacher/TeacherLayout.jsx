@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Outlet } from 'react-router-dom';
+import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { authService } from '../../../services/auth.service';
 import TeacherHeader from './TeacherHeader';
 import TeacherFooter from './TeacherFooter';
@@ -7,6 +7,7 @@ import TeacherFooter from './TeacherFooter';
 const TeacherLayout = () => {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -46,7 +47,9 @@ const TeacherLayout = () => {
 
       {/* Main Content */}
       <main className="flex-1 pt-16">
-        <Outlet />
+        <div key={location.pathname} className="animate-page-enter">
+          <Outlet />
+        </div>
       </main>
 
       <TeacherFooter />

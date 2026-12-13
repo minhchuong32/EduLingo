@@ -185,7 +185,7 @@ const CourseList = () => {
         <div className="lg:grid lg:grid-cols-12 lg:gap-8">
 
           {/* Left Column: Filter Sidebar */}
-          <aside className={`lg:col-span-3 mb-6 lg:mb-0 ${showMobileFilters ? 'block' : 'hidden lg:block'}`}>
+          <aside className={`lg:col-span-3 mb-6 lg:mb-0 ${showMobileFilters ? 'block animate-content-switch' : 'hidden lg:block'}`}>
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6 lg:sticky lg:top-28">
               <div className="flex justify-between items-center pb-4 border-b border-gray-100 mb-6">
                 <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">

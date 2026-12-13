@@ -158,10 +158,10 @@ const TeacherHeader = ({ user, handleLogout }) => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/40 backdrop-blur-[1px] animate-fade-in-backdrop"
             onClick={() => setIsMobileMenuOpen(false)}
           />
-          <div className="fixed top-16 inset-x-0 bg-white border-b border-gray-100 shadow-xl p-4 space-y-2 animate-fade-in-up">
+          <div className="fixed top-16 inset-x-0 bg-white border-b border-gray-100 shadow-xl p-4 space-y-2 animate-slide-down-menu">
             {user && (
               <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-100 mb-2">
                 <img

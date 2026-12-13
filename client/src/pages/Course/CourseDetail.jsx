@@ -1032,7 +1032,7 @@ const CourseDetail = () => {
           </div>
 
           {/* Tab Content */}
-          <div className="min-h-[200px]">
+          <div key={activeTabMarket} className="min-h-[200px] animate-content-switch">
             {activeTabMarket === 'description' && (
               <div className="prose max-w-none text-gray-600 leading-relaxed space-y-4">
                 <p className="text-base">{course.description || "Khóa học này sẽ trang bị cho bạn toàn bộ kiến thức nền tảng và chuyên sâu nhất. Giáo trình biên soạn chi tiết, dễ hiểu, phù hợp với mọi học viên muốn bứt phá giới hạn ngôn ngữ."}</p>

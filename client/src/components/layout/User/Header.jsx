@@ -321,7 +321,7 @@ const Header = () => {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center rounded-xl text-gray-700 hover:bg-gray-100 active:scale-90 transition-all duration-150 cursor-pointer"
                 aria-label={isMobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
                 aria-expanded={isMobileMenuOpen}
               >
@@ -336,10 +336,10 @@ const Header = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/40 backdrop-blur-[1px] animate-fade-in-backdrop"
             onClick={() => setIsMobileMenuOpen(false)}
           />
-          <div className="fixed top-16 inset-x-0 bottom-0 bg-white overflow-y-auto pb-24 px-4 pt-4 shadow-xl animate-fade-in-up">
+          <div className="fixed top-16 inset-x-0 bottom-0 bg-white overflow-y-auto pb-24 px-4 pt-4 shadow-xl animate-slide-down-menu">
             {user ? (
               <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100 mb-4">
                 <img
@@ -463,12 +463,24 @@ const Header = () => {
               <Link
                 key={item.label}
                 to={item.to}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  window.scrollTo({ top: 0, left: 0, behavior: active ? 'smooth' : 'instant' });
+                }}
+                className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-all duration-200 active:scale-90 ${
                   active ? 'text-[#064E3B]' : 'text-gray-400 hover:text-gray-600'
                 }`}
               >
-                <IconComp size={20} strokeWidth={active ? 2.4 : 2} />
+                <span
+                  className={`absolute top-0 w-6 h-0.5 rounded-full bg-[#064E3B] transition-all duration-200 ${
+                    active ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                  }`}
+                />
+                <IconComp
+                  size={20}
+                  strokeWidth={active ? 2.4 : 2}
+                  className={`transition-transform duration-200 ${active ? '-translate-y-0.5' : ''}`}
+                />
                 <span className="truncate max-w-[64px]">{item.label}</span>
               </Link>
             );

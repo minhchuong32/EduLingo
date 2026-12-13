@@ -161,7 +161,9 @@ const AdminLayout = () => {
 
         {/* Page Content */}
         <main className="flex-1 overflow-x-hidden">
-          <Outlet />
+          <div key={location.pathname} className="animate-page-enter">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

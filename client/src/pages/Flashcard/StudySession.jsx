@@ -277,7 +277,7 @@ const StudySession = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col items-center justify-center p-4 max-w-3xl mx-auto w-full">
+      <div key={`${currentIndex}-${currentCard.type}`} className="flex-1 flex flex-col items-center justify-center p-4 max-w-3xl mx-auto w-full animate-content-switch">
         {currentCard.type === 'flashcard' ? (
           // --- FLASHCARD MODE ---
           <div className="w-full max-w-2xl flex flex-col items-center">
