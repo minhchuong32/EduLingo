@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://flashlearn-api.onrender.com/api/$1"
+      "destination": "https://edulingo-5z9u.onrender.com/api/$1"
     },
     {
       "source": "/(.*)",
